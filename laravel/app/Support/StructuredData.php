@@ -39,6 +39,19 @@ class StructuredData
         if (! empty($page['ogImage'])) {
             $pageSchema['image'] = Seo::absoluteUrl($page['ogImage']);
         }
+        if ($pageKey === 'founder') {
+            $pageSchema['@type'] = 'ProfilePage';
+            $pageSchema['mainEntity'] = array_filter([
+                '@type' => 'Person',
+                'name' => trim(($page['introFirstName'] ?? 'Jean Kizito').' '.($page['introSurname'] ?? 'Munyarugerero')),
+                'jobTitle' => 'Founder and Managing Director',
+                'description' => $page['introRole'] ?? null,
+                'image' => ! empty($page['introPortrait']) ? Seo::absoluteUrl($page['introPortrait']) : null,
+                'worksFor' => ['@id' => $siteUrl.'/#organization'],
+                'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Kigali Institute of Science and Technology'],
+                'knowsLanguage' => ['rw', 'en', 'fr'],
+            ], static fn ($value): bool => $value !== null && $value !== '');
+        }
 
         return [
             '@context' => 'https://schema.org',

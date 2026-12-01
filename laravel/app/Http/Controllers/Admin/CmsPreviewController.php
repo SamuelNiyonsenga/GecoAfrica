@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ActivitiesController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FounderController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PartnersController;
@@ -24,7 +25,7 @@ class CmsPreviewController
 {
     public function page(string $pageKey, CmsPreview $preview, Request $request): Response
     {
-        abort_unless(in_array($pageKey, ['home', 'about', 'contact', 'services', 'projects', 'team', 'partners', 'gallery', 'blog', 'activities'], true), 404);
+        abort_unless(in_array($pageKey, ['home', 'about', 'contact', 'services', 'projects', 'team', 'partners', 'gallery', 'blog', 'activities', 'founder'], true), 404);
         abort_unless(CmsPage::query()->where('page_key', $pageKey)->whereHas('translations', fn ($query) => $query->where('locale_code', 'en'))->exists(), 404);
         $preview->forPage($pageKey);
 
@@ -39,6 +40,7 @@ class CmsPreviewController
             'gallery' => app(GalleryController::class)->index(),
             'blog' => app(BlogController::class)->index($request),
             'activities' => app(ActivitiesController::class)->index(),
+            'founder' => app(FounderController::class)->index(),
         };
 
         return $this->render($view, $preview);

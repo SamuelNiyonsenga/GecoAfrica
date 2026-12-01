@@ -18,6 +18,7 @@ class CmsPageController
         'home' => 'Homepage', 'about' => 'About', 'contact' => 'Contact',
         'services' => 'Services page', 'projects' => 'Projects page', 'team' => 'Team page',
         'partners' => 'Partners page', 'gallery' => 'Gallery page', 'blog' => 'Blog page', 'activities' => 'Activities page',
+        'founder' => 'Founder page (Jean Kizito)',
     ];
 
     public function index(): View
