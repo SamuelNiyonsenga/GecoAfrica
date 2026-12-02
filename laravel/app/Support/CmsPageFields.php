@@ -29,6 +29,17 @@ class CmsPageFields
         'contact' => 'Contact callout',
         'selectedExperience' => 'Selected experience',
         'projects' => 'Project highlights',
+        // Founder page (Jean Kizito)
+        'intro' => 'Introduction',
+        'stats' => 'Key figures',
+        'story' => 'His story',
+        'expertise' => 'Expertise',
+        'career' => 'Career highlights',
+        'landmark' => 'Landmark projects',
+        'equipment' => 'Equipment',
+        'partnerNetwork' => 'Partners & clients',
+        'credentials' => 'Credentials',
+        'cta' => 'Closing call to action',
     ];
 
     private const EXACT = [
@@ -53,6 +64,32 @@ class CmsPageFields
         'labEquipmentUrl' => ['Equipment list link', 'Link to the equipment list file or page.'],
         'projects' => ['Project highlights', 'Projects highlighted on this page.'],
         'selectedExperience' => ['Selected experience', 'Major projects listed on this page.'],
+        // Founder page (Jean Kizito)
+        'introTitlePrefix' => ['Title before the name', 'Short title shown before the name, e.g. Eng.'],
+        'introFirstName' => ['First names', 'Shown on the first line of the large name.'],
+        'introSurname' => ['Surname', 'Shown on the second line of the large name, in italic.'],
+        'introRole' => ['Profession', 'Line under the name, e.g. Geotechnical, Materials & Pavement Engineer.'],
+        'introPortrait' => ['Portrait photo', 'Path or address of the portrait, e.g. images/team/jean-kizito.png or a Media library link.'],
+        'introPortraitAlt' => ['Portrait description', 'Describes the portrait for people using screen readers.'],
+        'introCredentials' => ['Credential badges', 'Short badges under the introduction.'],
+        'statsItems' => ['Key figures', 'Each figure has a value (e.g. 20+) and a short label.'],
+        'storyParagraphs' => ['Story paragraphs', 'Paragraphs of his story, in order.'],
+        'storyQuote' => ['Highlighted quote', 'Large quote shown beside the story.'],
+        'storyQuoteSource' => ['Quote source', 'Who or what the quote comes from.'],
+        'expertiseAreas' => ['Expertise cards', 'Each card has a title, text and small tags.'],
+        'careerItems' => ['Career timeline', 'Each entry has a period, role, project and organisation. Newest first.'],
+        'landmarkProjects' => ['Landmark projects', 'Each project has a name, category and short detail.'],
+        'equipmentOwned' => ['GECO equipment', 'Equipment GECO owns. Image is optional: leave it empty to show a text panel.'],
+        'equipmentRigTitle' => ['Drill rig name', 'Name of the partner drill rig.'],
+        'equipmentRigProvider' => ['Drill rig provider line', 'States which partner operates the rig.'],
+        'equipmentRigText' => ['Drill rig description', 'Short description of the rig.'],
+        'equipmentRigImage' => ['Drill rig photo', 'Path or address of the rig photo.'],
+        'equipmentRigImageAlt' => ['Drill rig photo description', 'Describes the rig photo for people using screen readers.'],
+        'equipmentRigSpecs' => ['Drill rig specifications', 'Each row has a label and a value.'],
+        'equipmentGallery' => ['Equipment photos', 'Photo strip under the equipment section.'],
+        'partnerNetworkGroups' => ['Organisations by group', 'Groups of organisation names shown as a list.'],
+        'credentialsItems' => ['Qualifications & memberships', 'Each has a title, detail and year.'],
+        'credentialsLanguages' => ['Languages', 'Each language has a level.'],
     ];
 
     private const SUFFIXES = [

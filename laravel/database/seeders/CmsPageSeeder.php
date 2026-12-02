@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FounderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\ProjectsController;
@@ -66,6 +67,7 @@ class CmsPageSeeder extends Seeder
             'gallery' => [GalleryController::class, ['photos', 'galleryFilters']],
             'blog' => [BlogController::class, ['articles', 'categories', 'categoryCounts', 'activeCategory']],
             'activities' => [ActivitiesController::class, ['activities', 'categories']],
+            'founder' => [FounderController::class, ['partners']],
         ];
         foreach ($dynamicPages as $key => [$controller, $dynamic]) {
             $instance = app($controller);

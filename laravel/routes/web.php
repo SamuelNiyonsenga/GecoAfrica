@@ -18,6 +18,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\PartnersController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FounderController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ActivitiesController;
 use App\Http\Controllers\RobotsController;
@@ -33,6 +34,7 @@ Route::get('/services/{slug}', [ServicesController::class, 'show'])->where('slug
 Route::get('/projects', [ProjectsController::class, 'index'])->name('projects');
 Route::get('/projects/{slug}', [ProjectsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('projects.show');
 Route::get('/team', [TeamController::class, 'index'])->name('team');
+Route::get('/jean-kizito', [FounderController::class, 'index'])->name('founder');
 Route::get('/partners', [PartnersController::class, 'index'])->name('partners');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
