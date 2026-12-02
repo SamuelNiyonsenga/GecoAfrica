@@ -20,7 +20,7 @@
                 </div>
                 <div class="team-hero-visual">
                     <img src="{{ asset('images/team/jean-kizito.png') }}" width="309" height="356" alt="GECO Africa founder and Managing Director Jean Kizito Munyarugerero" fetchpriority="high" decoding="async">
-                    <div class="team-hero-caption"><span>Technical leadership</span><small>MUNYARUGERERO Jean Kizito · Founder and Managing Director</small></div>
+                    <a class="team-hero-caption" href="{{ route('founder') }}"><span>Technical leadership</span><small>MUNYARUGERERO Jean Kizito · Founder and Managing Director · Read his profile →</small></a>
                 </div>
             </div>
 
@@ -63,6 +63,9 @@
                                     <li>{{ $area }}</li>
                                 @endforeach
                             </ul>
+                            @if (($person['slug'] ?? '') === 'jean-kizito')
+                                <a class="team-cv-link" href="{{ route('founder') }}">Read his full profile <span>Founder</span><b aria-hidden="true">→</b></a>
+                            @endif
                             <a class="team-cv-link" href="{{ asset($person['cv']) }}" target="_blank" rel="noopener">View published CV <span>PDF</span><b aria-hidden="true">↗</b></a>
                         </div>
                     </article>
