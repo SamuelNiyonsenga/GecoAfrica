@@ -221,7 +221,8 @@ class CmsCompletenessTest extends TestCase
         $this->assertNull($enquiry->notification_sent_at);
         $this->assertStringContainsString('Connection could not be established', $enquiry->notification_error);
 
-        $this->actingAs($this->admin)->get(route('admin.enquiries.index'))->assertOk()->assertSee('Failed')->assertSee('Try again');
+        $this->actingAs($this->admin)->get(route('admin.enquiries.index'))->assertOk()->assertSee('Email failed');
+        $this->get(route('admin.enquiries.show', $enquiry))->assertOk()->assertSee('Failed')->assertSee('Try again');
         $this->get(route('admin.email.index'))->assertOk()->assertSee('Connection could not be established');
 
         Mail::swap(new \Illuminate\Mail\MailManager($this->app));
