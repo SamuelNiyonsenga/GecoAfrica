@@ -95,11 +95,11 @@
 
             <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
                 <a href="{{ route('home') }}" @class(['nav-current' => request()->routeIs('home')]) @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
-                <div class="nav-group {{ request()->routeIs('about', 'team', 'partners') ? 'nav-group-current' : '' }}">
-                    <a href="{{ route('about') }}" @class(['nav-current' => request()->routeIs('about', 'team', 'partners')]) @if(request()->routeIs('about', 'team', 'partners')) aria-current="page" @endif>About</a>
+                <div class="nav-group {{ request()->routeIs('about', 'founder', 'partners') ? 'nav-group-current' : '' }}">
+                    <a href="{{ route('about') }}" @class(['nav-current' => request()->routeIs('about', 'founder', 'partners')]) @if(request()->routeIs('about', 'founder', 'partners')) aria-current="page" @endif>About</a>
                     <button class="nav-group-toggle" type="button" aria-label="Show About pages" aria-expanded="false" aria-controls="about-menu"><span aria-hidden="true">▾</span></button>
                     <div class="nav-submenu" id="about-menu" hidden>
-                        <a href="{{ route('about') }}">About GECO</a><a href="{{ route('team') }}" @if(request()->routeIs('team')) aria-current="page" @endif>Team</a><a href="{{ route('partners') }}" @if(request()->routeIs('partners')) aria-current="page" @endif>Partners</a><a href="{{ route('home') }}#experience">Experience</a>
+                        <a href="{{ route('about') }}">About GECO</a><a href="{{ route('founder') }}" @if(request()->routeIs('founder')) aria-current="page" @endif>Our founder</a><a href="{{ route('partners') }}" @if(request()->routeIs('partners')) aria-current="page" @endif>Partners</a><a href="{{ route('home') }}#experience">Experience</a>
                     </div>
                 </div>
                 <a href="{{ route('services') }}" @class(['nav-current' => request()->routeIs('services')]) @if(request()->routeIs('services')) aria-current="page" @endif>Services</a>
@@ -149,7 +149,7 @@
                 <a href="{{ route('gallery') }}">Photo gallery</a>
                 <a href="{{ route('activities') }}">Activities</a>
                 <a href="{{ route('blog') }}">Insights &amp; articles</a>
-                <a href="{{ route('team') }}">Our team</a>
+                <a href="{{ route('founder') }}">Our founder</a>
                 <a href="{{ route('partners') }}">Our partners</a>
                 <a href="{{ route('home') }}#experience">Our experience</a>
             </div>

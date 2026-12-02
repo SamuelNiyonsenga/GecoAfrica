@@ -1,5 +1,9 @@
 @extends('layouts.site')
 
+@push('head')
+    <link rel="stylesheet" href="{{ asset('css/founder.css') }}?v={{ filemtime(public_path('css/founder.css')) }}">
+@endpush
+
 @section('content')
 <main id="main-content" class="about-page">
     <section class="about-hero">
@@ -49,7 +53,7 @@
 
             <div class="about-story-content">
                 <p>GECO Africa Ltd was first formed in 2007 and operated in the name of MUNYARUGERERO Jean Kizito, a Geotechnical Engineer. In 2009 the company was registered in the name of GECO Africa Ltd in response to the Government of Rwanda’s call to Rwandans to build consulting firms capable of meeting the country’s infrastructure challenges and which can compete with international companies.</p>
-                <p>GECO Africa Ltd became the first Rwandan consulting firm to open a private equipped soil mechanics and Geotechnical Engineering Laboratory. Today it is a 100% Rwandan-owned civil engineering consultancy and construction company, with two main shareholders: Jean Kizito Munyarugerero and Aline Aimée Mukaneza Rwabutogo, both engineers. Aline is the co-founder and wife of the Managing Director.</p>
+                <p>GECO Africa Ltd became the first Rwandan consulting firm to open a private equipped soil mechanics and Geotechnical Engineering Laboratory. Today it is a 100% Rwandan-owned civil engineering consultancy and construction company, led by its founder and Managing Director, Eng. Jean Kizito Munyarugerero.</p>
 
                 <div class="about-timeline" aria-label="Company milestones">
                     <div class="about-timeline-item"><span>2007</span><p>GECO’s engineering practice is founded by geotechnical engineer Jean Kizito Munyarugerero.</p></div>
@@ -136,35 +140,10 @@
         </div>
     </section>
 
-    <section class="section people-section" id="our-people">
-        <div class="site-container">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow"><span class="eyebrow-line"></span> The people behind the work</p>
-                    <h2>Experienced people.<br><em>One shared purpose.</em></h2>
-                </div>
-                <p class="heading-aside">Meet GECO’s shareholders and professional team. Staff CV documents are available below.</p>
-            </div>
-
-            <div class="people-grid">
-                @foreach ($team as $person)
-                    <article class="person-card">
-                        <div class="person-photo"><img src="{{ asset($person['image']) }}" width="288" height="360" alt="{{ $person['alt'] }}" loading="lazy" decoding="async"></div>
-                        <div class="person-card-content">
-                            <p class="person-role">{{ $person['role'] }}</p>
-                            <h3>{{ $person['name'] }}</h3>
-                            <p class="person-bio">{{ $person['bio'] }}</p>
-                            @if(!empty($person['profile']))
-                                <p class="person-profile"><span>Profile</span>{{ $person['profile'] }}</p>
-                            @endif
-                            <a class="person-cv-link" href="{{ asset($person['cv']) }}" target="_blank" rel="noopener">View CV (PDF) <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-            <p class="team-page-cta"><a class="text-link" href="{{ route('team') }}">Meet the full GECO team <span aria-hidden="true">→</span></a></p>
-        </div>
-    </section>
+    {{-- Founder, equipment and partners: same content as the founder page (edited there in the CMS). --}}
+    @include('partials.founder.spotlight', $founder)
+    @include('partials.founder.equipment', $founder)
+    @include('partials.founder.partners', $founder)
 
     <section class="about-resources-section">
         <div class="site-container about-resources-inner">

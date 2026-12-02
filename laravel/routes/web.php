@@ -14,7 +14,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\ProjectsController;
-use App\Http\Controllers\TeamController;
 use App\Http\Controllers\PartnersController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ContactController;
@@ -33,7 +32,8 @@ Route::get('/services', [ServicesController::class, 'index'])->name('services');
 Route::get('/services/{slug}', [ServicesController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('services.show');
 Route::get('/projects', [ProjectsController::class, 'index'])->name('projects');
 Route::get('/projects/{slug}', [ProjectsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('projects.show');
-Route::get('/team', [TeamController::class, 'index'])->name('team');
+// The Team page was retired: the site presents only the founder.
+Route::redirect('/team', '/jean-kizito', 301)->name('team');
 Route::get('/jean-kizito', [FounderController::class, 'index'])->name('founder');
 Route::get('/partners', [PartnersController::class, 'index'])->name('partners');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
@@ -105,7 +105,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 Route::get('/about.php', fn () => redirect('/about', 301))->name('about.legacy');
 Route::get('/services.php', fn () => redirect('/services', 301))->name('services.legacy');
 Route::get('/project.php', fn () => redirect('/projects', 301))->name('projects.legacy');
-Route::get('/team1.php', fn () => redirect('/team', 301))->name('team.legacy');
+Route::get('/team1.php', fn () => redirect('/jean-kizito', 301))->name('team.legacy');
 Route::get('/Our_Partners.php', fn () => redirect('/partners', 301))->name('partners.legacy');
 Route::get('/gallery.php', fn () => redirect('/gallery', 301))->name('gallery.legacy');
 Route::get('/blog.php', fn () => redirect('/blog', 301))->name('blog.legacy');
@@ -116,10 +116,10 @@ Route::get('/events.php', function () {
     return redirect()->to(route('activities').$fragment, 301);
 })->name('activities.legacy');
 Route::get('/contact.php', fn () => redirect('/contact', 301))->name('contact.legacy');
-Route::get('/blog-single.php', fn () => redirect('/team#aline-mukaneza', 301))->name('team.aline.legacy');
-Route::get('/blog-single2.php', fn () => redirect('/team#jean-kizito', 301))->name('team.jean.legacy');
-Route::get('/blog-single3.php', fn () => redirect('/team#marie-assoumpta', 301))->name('team.marie.legacy');
-Route::get('/blog-single4.php', fn () => redirect('/team#angelique-muhawenimana', 301))->name('team.angelique.legacy');
+Route::get('/blog-single.php', fn () => redirect('/jean-kizito', 301))->name('team.aline.legacy');
+Route::get('/blog-single2.php', fn () => redirect('/jean-kizito', 301))->name('team.jean.legacy');
+Route::get('/blog-single3.php', fn () => redirect('/jean-kizito', 301))->name('team.marie.legacy');
+Route::get('/blog-single4.php', fn () => redirect('/jean-kizito', 301))->name('team.angelique.legacy');
 
 // Remaining pages of the old PHP site.
 Route::get('/home.php', fn () => redirect('/', 301));
@@ -132,6 +132,6 @@ Route::get('/event_details.php', function () {
 });
 Route::get('/proje.php', fn () => redirect('/projects', 301));
 Route::get('/proje2.php', fn () => redirect('/projects', 301));
-Route::get('/team.php', fn () => redirect('/team', 301));
-Route::get('/profile.php', fn () => redirect('/team', 301));
+Route::get('/team.php', fn () => redirect('/jean-kizito', 301));
+Route::get('/profile.php', fn () => redirect('/jean-kizito', 301));
 Route::get('/design.php', fn () => redirect('/services', 301));

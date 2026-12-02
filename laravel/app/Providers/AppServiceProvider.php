@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
             }
             $view->with('footerServices', $footerServices);
         });
-        View::composer(['home', 'about', 'contact', 'services', 'projects', 'team', 'partners', 'gallery', 'blog', 'activities', 'founder'], function ($view): void {
+        View::composer(['home', 'about', 'contact', 'services', 'projects', 'partners', 'gallery', 'blog', 'activities', 'founder'], function ($view): void {
             $viewName = $view->getName();
             $page = CmsPage::query()->where('page_key', $viewName)->with('translations')->first();
             $data = $view->getData();
@@ -59,8 +59,8 @@ class AppServiceProvider extends ServiceProvider
             } elseif ($viewName === 'founder') {
                 $data['partners'] = CmsContentRepository::partners();
             } elseif ($viewName === 'about') {
+                $data['founder'] = \App\Support\FounderContent::fields();
                 $data['serviceScopes'] = CmsContentRepository::services();
-                $data['team'] = CmsContentRepository::coreTeam();
             }
             try {
                 $data['cmsSiteSettings'] = CmsSiteSetting::query()->find(1)?->fields ?? [];

@@ -46,9 +46,9 @@ class FounderPageTest extends TestCase
         $this->get('/jean-kizito')->assertOk()->assertSee('Edited in the CMS');
     }
 
-    public function test_team_page_and_sitemap_link_to_founder_page(): void
+    public function test_team_page_redirects_and_sitemap_lists_founder_page(): void
     {
-        $this->get('/team')->assertOk()->assertSee(route('founder'), false);
+        $this->get('/team')->assertRedirect('/jean-kizito')->assertStatus(301);
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('founder'), false);
     }
 
@@ -59,5 +59,19 @@ class FounderPageTest extends TestCase
 
         $this->actingAs($admin)->get('/admin/pages/founder')->assertOk()->assertSee('Career timeline');
         $this->actingAs($admin)->get('/admin/pages/founder/preview')->assertOk()->assertSee('Munyarugerero');
+    }
+
+    public function test_about_page_spotlights_only_the_founder_with_equipment_and_partners(): void
+    {
+        $html = $this->get('/about')->assertOk()
+            ->assertSee('id="our-founder"', false)
+            ->assertSee('Multipurpose Drill MD35')
+            ->assertSee('id="partners"', false)
+            ->assertSee(route('founder'), false)
+            ->getContent();
+        foreach (['Aline', 'Mukaneza', 'Uwineza', 'Muhawenimana', 'shareholders', 'Experienced people'] as $needle) {
+            $this->assertStringNotContainsStringIgnoringCase($needle, $html, "About page must not mention {$needle}.");
+        }
+        $this->get('/sitemap.xml')->assertOk()->assertDontSee('/team<', false);
     }
 }

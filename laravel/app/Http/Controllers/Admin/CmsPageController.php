@@ -16,7 +16,7 @@ class CmsPageController
 
     private const PAGES = [
         'home' => 'Homepage', 'about' => 'About', 'contact' => 'Contact',
-        'services' => 'Services page', 'projects' => 'Projects page', 'team' => 'Team page',
+        'services' => 'Services page', 'projects' => 'Projects page',
         'partners' => 'Partners page', 'gallery' => 'Gallery page', 'blog' => 'Blog page', 'activities' => 'Activities page',
         'founder' => 'Founder page (Jean Kizito)',
     ];

@@ -22,7 +22,7 @@ class CmsMinimalContentTest extends TestCase
         $this->seed();
     }
 
-    private const PUBLIC_PAGES = ['/', '/about', '/services', '/projects', '/team', '/partners', '/gallery', '/blog', '/activities', '/contact'];
+    private const PUBLIC_PAGES = ['/', '/about', '/services', '/projects', '/jean-kizito', '/partners', '/gallery', '/blog', '/activities', '/contact'];
 
     public function test_public_pages_survive_a_minimal_item_of_every_content_type(): void
     {

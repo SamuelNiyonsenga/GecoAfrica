@@ -12,7 +12,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PartnersController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\ServicesController;
-use App\Http\Controllers\TeamController;
 use App\Models\CmsContentEntry;
 use App\Models\CmsPage;
 use App\Support\CmsContentTypes;
@@ -25,7 +24,7 @@ class CmsPreviewController
 {
     public function page(string $pageKey, CmsPreview $preview, Request $request): Response
     {
-        abort_unless(in_array($pageKey, ['home', 'about', 'contact', 'services', 'projects', 'team', 'partners', 'gallery', 'blog', 'activities', 'founder'], true), 404);
+        abort_unless(in_array($pageKey, ['home', 'about', 'contact', 'services', 'projects', 'partners', 'gallery', 'blog', 'activities', 'founder'], true), 404);
         abort_unless(CmsPage::query()->where('page_key', $pageKey)->whereHas('translations', fn ($query) => $query->where('locale_code', 'en'))->exists(), 404);
         $preview->forPage($pageKey);
 
@@ -35,7 +34,6 @@ class CmsPreviewController
             'contact' => app(ContactController::class)->index($request),
             'services' => app(ServicesController::class)->index(),
             'projects' => app(ProjectsController::class)->index(),
-            'team' => app(TeamController::class)->index(),
             'partners' => app(PartnersController::class)->index(),
             'gallery' => app(GalleryController::class)->index(),
             'blog' => app(BlogController::class)->index($request),
@@ -55,7 +53,7 @@ class CmsPreviewController
         $view = match ($entry->type) {
             'blog_post' => app(BlogController::class)->show($entry->slug),
             'service' => app(ServicesController::class)->show($entry->slug),
-            'team_member' => app(TeamController::class)->index(),
+            'team_member' => app(FounderController::class)->index(),
             'partner' => app(PartnersController::class)->index(),
             'gallery_item', 'gallery_category' => app(GalleryController::class)->index(),
             'project_feature' => app(ProjectsController::class)->show($entry->slug),

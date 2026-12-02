@@ -19,7 +19,7 @@ use Illuminate\View\View;
 /** CMS → SEO health and Redirects. */
 class CmsSeoController extends Controller
 {
-    private const PAGE_LABELS = ['home' => 'Homepage', 'about' => 'About', 'services' => 'Services', 'projects' => 'Projects', 'team' => 'Team', 'partners' => 'Partners', 'gallery' => 'Gallery', 'blog' => 'Insights', 'activities' => 'Activities', 'contact' => 'Contact', 'founder' => 'Founder (Jean Kizito)'];
+    private const PAGE_LABELS = ['home' => 'Homepage', 'about' => 'About', 'services' => 'Services', 'projects' => 'Projects', 'partners' => 'Partners', 'gallery' => 'Gallery', 'blog' => 'Insights', 'activities' => 'Activities', 'contact' => 'Contact', 'founder' => 'Founder (Jean Kizito)'];
 
     /** Every public page with its search title and description, and plain-English problems to fix. */
     public function index(): View
