@@ -86,7 +86,7 @@
     <header class="site-header">
         <div class="site-container header-inner">
             <a class="brand" href="{{ route('home') }}" aria-label="GECO Africa home">
-                <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Africa — Geotechnical Engineering Construction Company">
+                <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Lab logo — GECO Africa Ltd">
             </a>
 
             <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
@@ -125,7 +125,7 @@
         <div class="site-container footer-main">
             <div class="footer-brand-block">
                 <a class="brand brand-light" href="{{ route('home') }}" aria-label="GECO Africa home">
-                    <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Africa — Geotechnical Engineering Construction Company">
+                    <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Lab logo — GECO Africa Ltd">
                 </a>
                 <p>Grounded in local knowledge.<br>Built for lasting impact.</p>
                 @php($socialNames = ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X'])
