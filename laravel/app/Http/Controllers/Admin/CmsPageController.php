@@ -23,7 +23,13 @@ class CmsPageController
 
     public function index(): View
     {
-        return view('admin.pages.index', ['pages' => CmsPage::query()->with('translations')->orderBy('page_key')->get(), 'labels' => self::PAGES]);
+        // Real public addresses (page keys are not always the URL, e.g. founder → /jean-kizito).
+        $paths = [];
+        foreach (array_keys(self::PAGES) as $key) {
+            $paths[$key] = \Illuminate\Support\Facades\Route::has($key) ? (parse_url(route($key), PHP_URL_PATH) ?: '/') : '/'.$key;
+        }
+
+        return view('admin.pages.index', ['pages' => CmsPage::query()->with('translations')->orderBy('page_key')->get(), 'labels' => self::PAGES, 'paths' => $paths]);
     }
 
     public function edit(string $pageKey): View

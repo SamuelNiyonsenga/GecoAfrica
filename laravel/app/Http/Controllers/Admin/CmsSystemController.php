@@ -162,25 +162,51 @@ class CmsSystemController
         return preg_replace('/[^A-Za-z0-9_\-]/', '', $value) ?? '';
     }
 
+    /** Enquiry statuses, in inbox order. "spam" keeps junk out of the New count without deleting it. */
+    public const ENQUIRY_STATUSES = ['new' => 'New', 'contacted' => 'Contacted', 'closed' => 'Closed', 'spam' => 'Spam'];
+
     public function enquiries(Request $request): View
     {
         $status = $request->string('status')->toString();
+        $search = trim($request->string('q')->toString());
         // CASE instead of MySQL-only FIELD() so this also runs on SQLite (tests, local).
-        $query = ContactMessage::query()->orderByRaw("CASE status WHEN 'new' THEN 0 WHEN 'contacted' THEN 1 ELSE 2 END")->latest();
-        if (in_array($status, ['new', 'contacted', 'closed'], true)) $query->where('status', $status);
-        return view('admin.system.enquiries', ['enquiries' => $query->paginate(25)->withQueryString(), 'status' => $status]);
+        $query = ContactMessage::query()->orderByRaw("CASE status WHEN 'new' THEN 0 WHEN 'contacted' THEN 1 WHEN 'closed' THEN 2 ELSE 3 END")->latest();
+        if (array_key_exists($status, self::ENQUIRY_STATUSES)) {
+            $query->where('status', $status);
+        } else {
+            $status = '';
+            $query->where('status', '!=', 'spam'); // "All" hides spam; open the Spam tab to see it.
+        }
+        if ($search !== '') {
+            $like = '%'.$search.'%';
+            $query->where(fn ($q) => $q->where('name', 'like', $like)->orWhere('email', 'like', $like)->orWhere('phone', 'like', $like)->orWhere('message', 'like', $like));
+        }
+        $counts = ContactMessage::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status')->all();
+
+        return view('admin.system.enquiries', [
+            'enquiries' => $query->paginate(25)->withQueryString(),
+            'status' => $status,
+            'search' => $search,
+            'statuses' => self::ENQUIRY_STATUSES,
+            'counts' => $counts,
+        ]);
+    }
+
+    public function showEnquiry(ContactMessage $enquiry): View
+    {
+        return view('admin.system.enquiry', ['enquiry' => $enquiry, 'statuses' => self::ENQUIRY_STATUSES]);
     }
 
     public function updateEnquiry(Request $request, ContactMessage $enquiry): RedirectResponse
     {
-        $data = $request->validate(['status' => ['required', 'in:new,contacted,closed'], 'admin_note' => ['nullable', 'string', 'max:5000']]);
+        $data = $request->validate(['status' => ['required', 'in:'.implode(',', array_keys(self::ENQUIRY_STATUSES))], 'admin_note' => ['nullable', 'string', 'max:5000']]);
         $enquiry->status = $data['status'];
         $enquiry->admin_note = $data['admin_note'] ?? null;
         $enquiry->contacted_at = $data['status'] === 'contacted' ? ($enquiry->contacted_at ?? now()) : $enquiry->contacted_at;
         $enquiry->closed_at = $data['status'] === 'closed' ? now() : null;
         $enquiry->save();
         $this->audit($request, 'enquiry.update', 'enquiry', (string) $enquiry->id);
-        return back()->with('success', 'Enquiry updated.');
+        return back()->with('success', 'Enquiry marked as '.strtolower(self::ENQUIRY_STATUSES[$data['status']]).'.');
     }
 
     public function activity(): View

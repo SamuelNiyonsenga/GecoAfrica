@@ -34,7 +34,7 @@
     </form>
     <div class="table-scroll">
         <table class="content-table content-list-table">
-            <thead><tr>@if($canReorder)<th><span class="sr-only">Order</span></th>@endif<th>Title</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+            <thead><tr>@if($canReorder)<th class="col-order"><span class="sr-only">Order</span></th>@endif<th class="col-title">Title</th><th class="col-status">Status</th><th class="col-updated">Updated</th><th class="col-actions"><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
             @forelse ($entries as $entry)
                 @php
@@ -50,7 +50,7 @@
                             <form method="post" action="{{ route('admin.content.move', [$section, $entry]) }}">@csrf<input type="hidden" name="direction" value="down"><button class="button button-small button-quiet" type="submit" aria-label="Move {{ $title }} down" @disabled($loop->last && !$entries->hasMorePages())>↓</button></form>
                         </td>
                     @endif
-                    <td><div class="content-title-cell">@if($image && is_string($image))<img src="{{ asset(ltrim($image, '/')) }}" alt="" loading="lazy">@endif<div><strong>{{ $title }}</strong><small>{{ $entry->slug }}</small></div></div></td>
+                    <td class="col-title"><div class="content-title-cell">@if($image && is_string($image))<img src="{{ asset(ltrim($image, '/')) }}" alt="" loading="lazy">@endif<div><strong>{{ $title }}</strong><small>{{ $entry->slug }}</small></div></div></td>
                     <td><span class="status-pill {{ $entry->status === 'published' ? 'status-active' : 'status-draft' }}">{{ ucfirst($entry->status) }}</span></td>
                     <td><time title="{{ $entry->updated_at?->format('d M Y, H:i') }}">{{ $entry->updated_at?->diffForHumans() }}</time></td>
                     <td><div class="content-actions">

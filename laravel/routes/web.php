@@ -62,6 +62,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/settings', [CmsSystemController::class, 'settings'])->name('settings.edit');
         Route::put('/settings', [CmsSystemController::class, 'saveSettings'])->name('settings.update');
         Route::get('/enquiries', [CmsSystemController::class, 'enquiries'])->name('enquiries.index');
+        Route::get('/enquiries/{enquiry}', [CmsSystemController::class, 'showEnquiry'])->name('enquiries.show');
         Route::put('/enquiries/{enquiry}', [CmsSystemController::class, 'updateEnquiry'])->name('enquiries.update');
         Route::post('/enquiries/{enquiry}/resend', [CmsEmailController::class, 'resend'])->middleware('throttle:20,1')->name('enquiries.resend');
         Route::get('/email', [CmsEmailController::class, 'index'])->name('email.index');

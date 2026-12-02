@@ -127,3 +127,95 @@
 @media(max-width:900px){.bulk-upload-form{grid-template-columns:1fr}}
 .login-alt-link{margin:18px 0 0;text-align:center;font-size:14px}
 .mail-row{margin-bottom:10px}.mail-row form{margin-top:4px}
+
+/* ---- CMS layout audit (Dec 2026) ---- */
+/* Content lists: the order column was getting half the table, crushing titles. */
+.content-list-table th:first-child{width:auto}
+.content-list-table .col-order,.content-list-table .order-cell{width:1%;min-width:0;white-space:nowrap}
+.content-list-table .col-title{width:auto;min-width:260px}
+.content-list-table .col-status,.content-list-table .col-updated{width:1%;white-space:nowrap}
+.content-list-table td:nth-child(n+2){white-space:nowrap}
+.content-list-table td.col-title{white-space:normal}
+.content-list-table .col-actions,.content-list-table td:last-child{width:1%}
+.content-actions{flex-wrap:nowrap}
+.content-title-cell strong{font-size:15px;line-height:1.35}
+.content-title-cell small{overflow-wrap:anywhere}
+
+/* Forms: checkboxes inside stacked forms keep their natural size. */
+.form-stack input[type=checkbox],.form-stack input[type=radio]{width:auto;flex:none}
+.form-stack .check-field{font-weight:600;align-items:flex-start}
+.form-stack .check-field input{margin-top:3px}
+.bulk-upload-form .field{min-width:0}.bulk-upload-form input[type=file]{max-width:100%;min-width:0}
+input[type=file]{max-width:100%}
+
+/* Enquiries: inbox list */
+.status-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--cms-line)}
+.status-tabs a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--cms-line);border-radius:999px;color:var(--cms-ink);background:#fff;font-size:14px;font-weight:650;text-decoration:none}
+.status-tabs a span{min-width:22px;padding:1px 7px;border-radius:999px;background:var(--cms-wash);color:var(--cms-muted);font-size:12px;text-align:center}
+.status-tabs a:hover{border-color:#b8cadb}
+.status-tabs a.is-current{background:var(--cms-blue);border-color:var(--cms-blue);color:#fff}
+.status-tabs a.is-current span{background:rgba(255,255,255,.18);color:#fff}
+.status-tabs a.is-alert:not(.is-current) span{background:var(--cms-red);color:#fff}
+.enquiry-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--cms-line)}
+.enquiry-item{border-bottom:1px solid var(--cms-line)}
+.enquiry-link{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr) auto;gap:8px 24px;align-items:center;padding:16px 12px;color:inherit;text-decoration:none;border-left:3px solid transparent}
+.enquiry-link:hover{background:var(--cms-wash)}
+.enquiry-item.is-new .enquiry-link{border-left-color:var(--cms-red)}
+.enquiry-item.is-new .enquiry-sender strong{color:var(--cms-blue-deep)}
+.enquiry-sender{display:grid;gap:3px;min-width:0}
+.enquiry-sender strong{font-size:15px;overflow-wrap:anywhere}
+.enquiry-sender small{color:var(--cms-muted);font-size:13px;overflow-wrap:anywhere}
+.enquiry-summary{display:grid;gap:4px;min-width:0}
+.enquiry-service{justify-self:start;padding:2px 9px;border-radius:5px;background:#eaf1f8;color:var(--cms-blue);font-size:12px;font-weight:700}
+.enquiry-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#3a5168;font-size:14px;line-height:1.5}
+.enquiry-meta{display:grid;justify-items:end;gap:6px;text-align:right}
+.enquiry-meta time{display:grid;color:var(--cms-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.enquiry-meta time small{color:var(--cms-muted);font-weight:400}
+.enquiry-status{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.enquiry-status-new{background:#fdecec;color:#a20d15}
+.enquiry-status-contacted{background:#fff6e0;color:#7a5306}
+.enquiry-status-closed{background:#e8f5ed;color:#225b38}
+.enquiry-status-spam{background:#eef1f4;color:#5b6b7b}
+.enquiry-list .empty-row{list-style:none;padding:32px;text-align:center;color:var(--cms-muted)}
+
+/* Enquiries: detail page */
+.enquiry-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:20px;align-items:start}
+.enquiry-detail .panel{margin-bottom:20px}
+.enquiry-message{max-height:60vh;overflow:auto;padding:18px 20px;border:1px solid var(--cms-line);border-radius:8px;background:var(--cms-wash);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.enquiry-followup{display:grid;gap:16px;margin-top:14px}
+.enquiry-followup textarea{width:100%}
+.enquiry-followup .form-actions{margin-top:0}
+.status-choice{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+.status-choice legend{margin-bottom:8px;font-size:14px;font-weight:700}
+.status-choice label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--cms-line);border-radius:8px;background:#fff;font-size:14px;font-weight:650;cursor:pointer}
+.status-choice label:has(input:checked){border-color:var(--cms-blue);background:#eaf1f8;color:var(--cms-blue)}
+.status-choice input{accent-color:var(--cms-blue)}
+.enquiry-dates{margin:14px 0 0;font-size:13px}
+.enquiry-contact{margin:14px 0 18px}
+.enquiry-reply-actions{display:flex;flex-wrap:wrap;gap:8px}
+.enquiry-reply-actions .button-primary{flex:1 1 100%}
+.enquiry-reply-actions .button-outline{flex:1}
+.enquiry-reply-note{margin:12px 0 0;font-size:13px}
+.page-heading .eyebrow a{color:inherit}
+
+/* Wide tables become stacked cards on phones (Pages, SEO health). */
+@media(max-width:720px){
+  .enquiry-link{grid-template-columns:minmax(0,1fr) auto;padding:14px 8px}
+  .enquiry-summary{grid-column:1/-1;grid-row:2}
+  .enquiry-meta{grid-column:2;grid-row:1}
+  .enquiry-detail{grid-template-columns:1fr}
+  .pages-table,.pages-table tbody,.pages-table tr,.pages-table td,.health-table,.health-table tbody,.health-table tr,.health-table td{display:block;width:100%;min-width:0}
+  .pages-table thead,.health-table thead{display:none}
+  .pages-table tr,.health-table tr{position:relative;padding:14px 0;border-top:1px solid var(--cms-line)}
+  .pages-table td,.health-table td{padding:3px 0;border:0}
+  .pages-table td:nth-child(3){display:none}
+  .pages-table td:nth-child(2),.pages-table td:nth-child(4){display:inline-block;width:auto;margin-right:12px}
+  .pages-table td:last-child,.health-table td:last-child{position:absolute;top:12px;right:0;width:auto}
+  .health-table td:first-child{padding-right:70px}
+  .health-table .google-preview{margin:6px 0}
+  .content-list-table .col-title{min-width:0}
+  .content-list-table td:nth-child(n+2){white-space:normal}
+  .content-actions{flex-wrap:wrap}
+  .content-list-table td:last-child,.content-list-table .col-actions{width:100%}
+}
+.page-heading .button{white-space:nowrap;flex-shrink:0}
