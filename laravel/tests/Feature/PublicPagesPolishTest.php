@@ -27,7 +27,7 @@ class PublicPagesPolishTest extends TestCase
         ];
 
         foreach ([
-            '/', '/about', '/services', '/projects', '/team', '/partners', '/gallery',
+            '/', '/about', '/services', '/projects', '/jean-kizito', '/partners', '/gallery',
             '/blog', '/blog/why-ground-investigation-comes-first', '/activities', '/contact',
         ] as $path) {
             $response = $this->get($path)->assertOk();

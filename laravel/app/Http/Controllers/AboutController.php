@@ -12,7 +12,7 @@ class AboutController extends Controller
     {
         return view('about', [
             'pageTitle' => 'About GECO Africa Ltd | Rwanda Engineering Consultancy',
-            'pageDescription' => 'Meet GECO Africa Ltd, a Rwandan-owned civil engineering consultancy founded in 2007. Learn about our people, story, vision and services.',
+            'pageDescription' => 'Meet GECO Africa Ltd, a Rwandan-owned civil engineering consultancy founded in 2007. Learn about our founder, story, laboratory, equipment and services.',
             'canonicalUrl' => 'https://gecoafrica.com/about/',
             'ogImage' => 'https://gecoafrica.com/images/home/fieldwork-drilling.webp',
             'serviceScopes' => CmsContentRepository::services(),
@@ -26,7 +26,6 @@ class AboutController extends Controller
                 'Eastern Province Administrative Building',
                 'Kigali and Gisenyi Marine bases',
             ],
-            'team' => CmsContentRepository::coreTeam(),
         ]);
     }
 }

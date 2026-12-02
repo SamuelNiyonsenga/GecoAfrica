@@ -12,7 +12,7 @@ class PublicSiteTest extends TestCase
     public function test_every_public_page_renders_the_main_navigation_landmark(): void
     {
         foreach ([
-            '/', '/about', '/services', '/projects', '/team', '/partners', '/gallery',
+            '/', '/about', '/services', '/projects', '/jean-kizito', '/partners', '/gallery',
             '/blog', '/blog/why-ground-investigation-comes-first', '/activities', '/contact',
         ] as $path) {
             $this->get($path)

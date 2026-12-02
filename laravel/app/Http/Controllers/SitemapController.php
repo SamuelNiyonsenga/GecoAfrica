@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 /** sitemap.xml: every public page, article, service and featured project, with the date it last changed. */
 class SitemapController extends Controller
 {
-    private const PAGES = ['home', 'about', 'services', 'projects', 'team', 'founder', 'partners', 'gallery', 'blog', 'activities', 'contact'];
+    private const PAGES = ['home', 'about', 'services', 'projects', 'founder', 'partners', 'gallery', 'blog', 'activities', 'contact'];
 
     public function __invoke(): Response
     {

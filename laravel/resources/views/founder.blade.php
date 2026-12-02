@@ -5,7 +5,6 @@
     $link = static fn (?string $url, string $fallback = '/contact'): string => ($url = trim((string) $url)) === '' ? url($fallback) : (preg_match('#^(https?:|mailto:|tel:|\#)#i', $url) ? $url : url($url));
     $img = static fn (?string $path): ?string => ($path = trim((string) $path)) === '' ? null : asset($path);
     $portrait = $img($introPortrait ?? '') ?? asset('images/team/jean-kizito.png');
-    $rigImage = $img($equipmentRigImage ?? '');
 @endphp
 
 @push('head')
@@ -20,7 +19,7 @@
         <div class="fd-hero-strata" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="site-container">
             <nav class="breadcrumbs fd-breadcrumbs" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><a href="{{ route('team') }}">Team</a><span aria-hidden="true">/</span><span aria-current="page">{{ $introFirstName ?? 'Jean Kizito' }}</span>
+                <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><a href="{{ route('about') }}">About</a><span aria-hidden="true">/</span><span aria-current="page">{{ $introFirstName ?? 'Jean Kizito' }}</span>
             </nav>
 
             <div class="fd-hero-grid">
@@ -135,14 +134,15 @@
                     <p class="eyebrow"><span class="eyebrow-line"></span> {{ $careerEyebrow ?? '' }}</p>
                     <h2 class="fd-h2">{{ $careerHeading ?? '' }} <em>{{ $careerAccentHeading ?? '' }}</em></h2>
                     @if (!empty($careerIntro))<p>{{ $careerIntro }}</p>@endif
-                    <p class="fd-log-legend" aria-hidden="true"><span></span> Each layer is one chapter of his record, newest at the surface.</p>
+                    <p class="fd-log-legend" aria-hidden="true"><span></span> Read it like a borehole log: newest layer at the surface.</p>
                 </div>
 
                 <ol class="fd-log">
                     @foreach ($list($careerItems) as $item)
-                        <li class="fd-log-layer fd-log-layer-{{ ($loop->index % 5) + 1 }}" data-reveal>
-                            <div class="fd-log-depth" aria-hidden="true"><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span></div>
+                        <li @class(['fd-log-layer', 'fd-log-layer-'.(($loop->index % 5) + 1), 'fd-log-left' => $loop->odd, 'fd-log-right' => $loop->even]) data-reveal>
                             <div class="fd-log-band" aria-hidden="true"></div>
+                            <div class="fd-log-depth" aria-hidden="true"><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span></div>
+                            <p class="fd-log-side" aria-hidden="true">{{ $item['period'] ?? '' }}</p>
                             <div class="fd-log-content">
                                 <p class="fd-log-period">{{ $item['period'] ?? '' }}</p>
                                 <h3>{{ $item['role'] ?? '' }}</h3>
@@ -180,128 +180,9 @@
         </section>
     @endif
 
-    {{-- ============ Equipment ============ --}}
-    <section class="section fd-equipment" id="equipment">
-        <div class="site-container">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow"><span class="eyebrow-line"></span> {{ $equipmentEyebrow ?? '' }}</p>
-                    <h2>{{ $equipmentHeading ?? '' }} <em>{{ $equipmentAccentHeading ?? '' }}</em></h2>
-                </div>
-                @if (!empty($equipmentIntro))<p class="heading-aside">{{ $equipmentIntro }}</p>@endif
-            </div>
+    @include('partials.founder.equipment')
 
-            @if (!empty($equipmentRigTitle))
-                <article class="fd-rig" data-reveal>
-                    @if ($rigImage)
-                        <div class="fd-rig-photo">
-                            <img src="{{ $rigImage }}" width="1430" height="1073" alt="{{ $equipmentRigImageAlt ?? '' }}" loading="lazy" decoding="async">
-                            <span class="fd-rig-badge">Partner fleet</span>
-                        </div>
-                    @endif
-                    <div class="fd-rig-sheet">
-                        <p class="fd-rig-kicker">Specification sheet</p>
-                        <h3>{{ $equipmentRigTitle }}</h3>
-                        @if (!empty($equipmentRigProvider))<p class="fd-rig-provider">{{ $equipmentRigProvider }}</p>@endif
-                        @if (!empty($equipmentRigText))<p class="fd-rig-text">{{ $equipmentRigText }}</p>@endif
-                        @if (count($list($equipmentRigSpecs ?? [])))
-                            <dl class="fd-spec-table">
-                                @foreach ($list($equipmentRigSpecs) as $spec)
-                                    <div><dt>{{ $spec['label'] ?? '' }}</dt><dd>{{ $spec['value'] ?? '' }}</dd></div>
-                                @endforeach
-                            </dl>
-                            <p class="fd-spec-note">Depths are rated capacities for straight, vertical holes; actual depth depends on ground conditions.</p>
-                        @endif
-                    </div>
-                </article>
-            @endif
-
-            @if (count($list($equipmentOwned ?? [])))
-                <h3 class="fd-subheading"><span>Owned &amp; operated by GECO Africa</span></h3>
-                <div class="fd-equipment-grid">
-                    @foreach ($list($equipmentOwned) as $equipment)
-                        @php $equipmentImage = $img($equipment['image'] ?? ''); @endphp
-                        <article class="fd-equipment-card" data-reveal>
-                            @if ($equipmentImage)
-                                <div class="fd-equipment-photo">
-                                    <img src="{{ $equipmentImage }}" width="800" height="560" alt="{{ $equipment['imageAlt'] ?? '' }}" loading="lazy" decoding="async">
-                                </div>
-                            @else
-                                <div class="fd-equipment-photo fd-equipment-photo-blank" aria-hidden="true">
-                                    <span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                </div>
-                            @endif
-                            <div class="fd-equipment-body">
-                                <h4>{{ $equipment['title'] ?? '' }}</h4>
-                                <p>{{ $equipment['text'] ?? '' }}</p>
-                                @if (count($list($equipment['specs'] ?? [])))
-                                    <ul>
-                                        @foreach ($list($equipment['specs']) as $spec)<li>{{ $spec }}</li>@endforeach
-                                    </ul>
-                                @endif
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            @endif
-
-            @if (count($list($equipmentGallery ?? [])))
-                <div class="fd-gallery" aria-label="Equipment in the field">
-                    @foreach ($list($equipmentGallery) as $photo)
-                        @if ($src = $img($photo['image'] ?? ''))
-                            <figure data-reveal>
-                                <img src="{{ $src }}" width="800" height="600" alt="{{ $photo['alt'] ?? '' }}" loading="lazy" decoding="async">
-                                @if (!empty($photo['caption']))<figcaption>{{ $photo['caption'] }}</figcaption>@endif
-                            </figure>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    </section>
-
-    {{-- ============ Partners & clients ============ --}}
-    <section class="section fd-partners" id="partners">
-        <div class="site-container">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow"><span class="eyebrow-line"></span> {{ $partnerNetworkEyebrow ?? '' }}</p>
-                    <h2>{{ $partnerNetworkHeading ?? '' }} <em>{{ $partnerNetworkAccentHeading ?? '' }}</em></h2>
-                </div>
-                @if (!empty($partnerNetworkIntro))<p class="heading-aside">{{ $partnerNetworkIntro }}</p>@endif
-            </div>
-
-            @if (count($list($partners ?? [])))
-                <ul class="fd-partner-logos" aria-label="GECO Africa partners">
-                    @foreach ($list($partners) as $partner)
-                        <li data-reveal>
-                            @php $partnerUrl = trim((string) ($partner['website'] ?? '')); @endphp
-                            @if ($partnerUrl !== '')<a href="{{ $partnerUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner['name'] ?? 'Partner' }} official website (opens in a new tab)">@else<div>@endif
-                                <span class="fd-partner-logo"><img src="{{ asset($partner['image'] ?? 'images/placeholder.svg') }}" width="300" height="190" alt="{{ $partner['alt'] ?? ($partner['name'] ?? '') }}" loading="lazy" decoding="async"></span>
-                                <span class="fd-partner-name">{{ $partner['name'] ?? '' }}</span>
-                                @if (!empty($partner['category']))<small>{{ $partner['category'] }}</small>@endif
-                            @if ($partnerUrl !== '')</a>@else</div>@endif
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
-
-            @if (count($list($partnerNetworkGroups ?? [])))
-                <div class="fd-network">
-                    @foreach ($list($partnerNetworkGroups) as $group)
-                        <div class="fd-network-group" data-reveal>
-                            <h3>{{ $group['label'] ?? '' }}</h3>
-                            <ul>
-                                @foreach ($list($group['names'] ?? []) as $name)<li>{{ $name }}</li>@endforeach
-                            </ul>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-
-            <p class="fd-partners-more"><a class="text-link" href="{{ route('partners') }}">Read about our partners <span aria-hidden="true">→</span></a></p>
-        </div>
-    </section>
+    @include('partials.founder.partners')
 
     {{-- ============ Credentials ============ --}}
     <section class="section fd-credentials" id="credentials">

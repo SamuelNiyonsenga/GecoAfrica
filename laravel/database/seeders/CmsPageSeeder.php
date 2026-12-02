@@ -8,7 +8,6 @@ use App\Http\Controllers\FounderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\ProjectsController;
-use App\Http\Controllers\TeamController;
 use App\Http\Controllers\PartnersController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\BlogController;
@@ -62,7 +61,6 @@ class CmsPageSeeder extends Seeder
         $dynamicPages = [
             'services' => [ServicesController::class, ['services']],
             'projects' => [ProjectsController::class, ['featuredProjects', 'projectGroups', 'referenceCount']],
-            'team' => [TeamController::class, ['coreTeam', 'supportingTeam', 'teamCount']],
             'partners' => [PartnersController::class, ['partners']],
             'gallery' => [GalleryController::class, ['photos', 'galleryFilters']],
             'blog' => [BlogController::class, ['articles', 'categories', 'categoryCounts', 'activeCategory']],

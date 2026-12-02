@@ -135,7 +135,7 @@
                 <p class="eyebrow"><span class="eyebrow-line"></span> Broader professional experience</p>
                 <h2>Projects shaping <em>Rwanda’s built environment.</em></h2>
                 <p class="selected-experience-intro">GECO’s company profile also lists the following major projects as part of founder Jean Kizito’s geotechnical study experience with international companies.</p>
-                <a class="text-link" href="{{ route('team') }}#core-team">Meet the team behind the work <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="{{ route('founder') }}">Meet the engineer behind the work <span aria-hidden="true">→</span></a>
             </div>
             <ul class="major-project-list">
                 @foreach ($selectedExperience as $project)

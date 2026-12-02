@@ -215,7 +215,7 @@ class CmsContentTypes
             'blog_post' => $slug ? route('blog.show', $slug) : route('blog'),
             'blog_category' => route('blog'),
             'service' => $slug ? route('services.show', $slug) : route('services'),
-            'team_member' => route('team').($slug ? '#'.$slug : ''),
+            'team_member' => route('founder'),
             'partner' => route('partners'),
             'gallery_item', 'gallery_category' => route('gallery'),
             'project_feature' => $slug ? route('projects.show', $slug) : route('projects'),
