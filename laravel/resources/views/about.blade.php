@@ -48,8 +48,8 @@
             </div>
 
             <div class="about-story-content">
-                <p>GECO Africa Ltd was first formed in 2007 in the name of geotechnical engineer MUNYARUGERERO Jean Kizito. In 2009, the company was registered as GECO Africa Ltd in response to Rwanda’s call for Rwandans to build consulting firms capable of meeting the country’s challenges and competing at the highest level.</p>
-                <p>GECO became Rwanda’s first privately equipped geotechnical engineering company. Today it is a 100% Rwandan-owned civil engineering consultancy and construction company, with two main shareholders: Jean Kizito Munyarugerero and Aline Aimée Mukaneza Rwabutogo, both engineers. Aline is the co-founder and wife of the Managing Director.</p>
+                <p>GECO Africa Ltd was first formed in 2007 and operated in the name of MUNYARUGERERO Jean Kizito, a Geotechnical Engineer. In 2009 the company was registered in the name of GECO Africa Ltd in response to the Government of Rwanda’s call to Rwandans to build consulting firms capable of meeting the country’s infrastructure challenges and which can compete with international companies.</p>
+                <p>GECO Africa Ltd became the first Rwandan consulting firm to open a private equipped soil mechanics and Geotechnical Engineering Laboratory. Today it is a 100% Rwandan-owned civil engineering consultancy and construction company, with two main shareholders: Jean Kizito Munyarugerero and Aline Aimée Mukaneza Rwabutogo, both engineers. Aline is the co-founder and wife of the Managing Director.</p>
 
                 <div class="about-timeline" aria-label="Company milestones">
                     <div class="about-timeline-item"><span>2007</span><p>GECO’s engineering practice is founded by geotechnical engineer Jean Kizito Munyarugerero.</p></div>
