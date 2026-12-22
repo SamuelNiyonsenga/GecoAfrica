@@ -185,9 +185,12 @@
     backdrop?.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && sidebar?.classList.contains('is-open')) closeMenu(); });
     document.querySelectorAll('[data-nav-group]').forEach((group, index) => {
-        const key = `geco-admin-nav-${index}`;
+        const key = `geco-admin-nav-${group.dataset.navKey || index}`;
         const saved = localStorage.getItem(key);
-        if (saved !== null) group.open = saved === 'open';
+        if (group.dataset.navActive === 'true') {
+            group.open = true;
+            localStorage.setItem(key, 'open');
+        } else if (saved !== null) group.open = saved === 'open';
         group.addEventListener('toggle', () => localStorage.setItem(key, group.open ? 'open' : 'closed'));
     });
     document.querySelectorAll('[data-auto-dismiss]').forEach((notice) => setTimeout(() => { notice.classList.add('is-dismissed'); setTimeout(() => notice.remove(), 300); }, 6500));

@@ -24,6 +24,38 @@ class CmsAdminUxTest extends TestCase
         $this->actingAs($this->admin())->get('/admin')->assertOk()->assertSee('New enquiries')->assertSee('Aline')->assertDontSee('is being connected');
     }
 
+    public function test_sidebar_groups_every_admin_destination_and_opens_the_current_group(): void
+    {
+        $response = $this->actingAs($this->admin())
+            ->get(route('admin.content.index', 'team'))
+            ->assertOk()
+            ->assertSee('data-nav-key="content"', false)
+            ->assertSee('data-nav-active="true"', false)
+            ->assertSee(' open >', false)
+            ->assertSee('aria-current="page" >Team', false);
+
+        $destinations = [
+            route('admin.dashboard'),
+            route('admin.enquiries.index'),
+            route('admin.pages.index'),
+            route('admin.media.index'),
+            route('admin.seo.index'),
+            route('admin.redirects.index'),
+            route('admin.email.index'),
+            route('admin.settings.edit'),
+            route('admin.users.index'),
+            route('admin.activity.index'),
+            route('admin.trash.index'),
+        ];
+        foreach (['team', 'services', 'featured-projects', 'projects', 'project-groups', 'blog', 'blog-categories', 'gallery', 'gallery-categories', 'partners', 'activities'] as $section) {
+            $destinations[] = route('admin.content.index', $section);
+        }
+
+        foreach ($destinations as $destination) {
+            $response->assertSee('href="'.$destination.'"', false);
+        }
+    }
+
     public function test_media_picker_is_authenticated_and_returns_paginated_assets(): void
     {
         CmsMediaAsset::create(['disk' => 'public', 'path' => 'cms/picker/photo.jpg', 'original_name' => 'photo.jpg', 'mime_type' => 'image/jpeg', 'size_bytes' => 1000]);
