@@ -68,6 +68,7 @@ class AboutTeamTest extends TestCase
 
         $this->get(route('admin.content.index', 'team'))
             ->assertOk()
+            ->assertSee('href="'.route('admin.content.index', 'team').'"', false)
             ->assertSee('href="'.route('about').'#our-team"', false);
 
         $this->put(route('admin.content.update', ['team', $member]), [
