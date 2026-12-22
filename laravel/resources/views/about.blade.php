@@ -142,6 +142,7 @@
 
     {{-- Founder, equipment and partners: same content as the founder page (edited there in the CMS). --}}
     @include('partials.founder.spotlight', $founder)
+    @include('partials.about.team')
     @include('partials.founder.equipment', $founder)
     @include('partials.founder.partners', $founder)
 

@@ -380,6 +380,9 @@ class CmsContentController extends Controller
                     if (!is_array($value)) {
                         throw ValidationException::withMessages(['fields.'.$key => 'This structured field must be a JSON object or list.']);
                     }
+                    if ($key === 'socialLinks') {
+                        $value = $this->validateSocialLinks($value);
+                    }
                 }
             } elseif ($spec['type'] === 'richtext') {
                 $value = HtmlSanitizer::clean(is_scalar($raw) ? (string) $raw : '');
@@ -422,6 +425,28 @@ class CmsContentController extends Controller
             $fields[$key] = $value;
         }
         return $fields;
+    }
+
+    private function validateSocialLinks(array $links): array
+    {
+        $validated = [];
+        foreach ($links as $link) {
+            if (!is_array($link)) {
+                throw ValidationException::withMessages(['fields.socialLinks' => 'Each profile link needs a label and website address.']);
+            }
+            $label = is_scalar($link['label'] ?? null) ? trim((string) $link['label']) : '';
+            $url = is_scalar($link['url'] ?? null) ? trim((string) $link['url']) : '';
+            if ($label === '' && $url === '') {
+                continue;
+            }
+            $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+            if ($label === '' || filter_var($url, FILTER_VALIDATE_URL) === false || !in_array($scheme, ['http', 'https'], true)) {
+                throw ValidationException::withMessages(['fields.socialLinks' => 'Enter a label and a valid http:// or https:// address for each profile link.']);
+            }
+            $validated[] = ['label' => $label, 'url' => $url];
+        }
+
+        return $validated;
     }
 
     /** Category choices for a `category` field: web address => display name. */

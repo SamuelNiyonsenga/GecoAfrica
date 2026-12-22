@@ -61,6 +61,11 @@ class AppServiceProvider extends ServiceProvider
             } elseif ($viewName === 'about') {
                 $data['founder'] = \App\Support\FounderContent::fields();
                 $data['serviceScopes'] = CmsContentRepository::services();
+                $data['coreTeam'] = array_values(array_filter(
+                    CmsContentRepository::coreTeam(),
+                    static fn (array $member): bool => ($member['slug'] ?? '') !== 'jean-kizito'
+                ));
+                $data['supportingTeam'] = CmsContentRepository::supportingTeam();
             }
             try {
                 $data['cmsSiteSettings'] = CmsSiteSetting::query()->find(1)?->fields ?? [];
