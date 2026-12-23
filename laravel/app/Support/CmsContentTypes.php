@@ -42,7 +42,7 @@ class CmsContentTypes
                 'areaNote' => ['label' => 'Additional note', 'type' => 'textarea'],
                 'client' => ['label' => 'Client', 'type' => 'text'],
                 'year' => ['label' => 'Year or period', 'type' => 'text', 'hint' => 'When the work happened, e.g. 2021 or 2019–2021.'],
-                'body' => ['label' => 'Project story', 'type' => 'richtext', 'hint' => 'Shown on this project\'s own page: the brief, the work GECO did and the result.'],
+                'body' => ['label' => 'Project story', 'type' => 'richtext', 'hint' => 'Shown on this project\'s own page: the brief, the work GECO Africa did and the result.'],
                 'gallery' => ['label' => 'Project photos', 'type' => 'gallery', 'hint' => 'Photos shown on this project\'s own page.'],
             ] + self::seoFields()],
             'team' => ['type' => 'team_member', 'label' => 'Team', 'singular' => 'team member', 'group_options' => ['core' => 'Core team', 'supporting' => 'Supporting team'], 'fields' => [

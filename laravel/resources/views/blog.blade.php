@@ -23,7 +23,7 @@
                     <img src="{{ asset('images/home/fieldwork-drilling.webp') }}" width="1600" height="900" alt="Geotechnical field investigation by GECO Africa in Rwanda" fetchpriority="high" decoding="async">
                     <div class="insights-hero-image-shade" aria-hidden="true"></div>
                     <div class="insights-hero-caption"><span>From field evidence to informed decisions</span><small>Geotechnical engineering · Rwanda</small></div>
-                    <span class="insights-hero-index" aria-hidden="true">GECO / 01</span>
+                    <span class="insights-hero-index" aria-hidden="true">GECO Africa / 01</span>
                 </div>
             </div>
             <div class="insights-hero-note"><span>01</span><p>Useful context for the work<br><strong>before, during and beyond design.</strong></p><span class="insights-note-rule" aria-hidden="true"></span></div>
@@ -34,10 +34,10 @@
         <div class="site-container">
             <div class="section-heading insights-listing-heading">
                 <div>
-                    <p class="eyebrow"><span class="eyebrow-line"></span> The GECO journal</p>
+                    <p class="eyebrow"><span class="eyebrow-line"></span> The GECO Africa journal</p>
                     <h2>Knowledge for the <em>next decision.</em></h2>
                 </div>
-                <p class="heading-aside">Explore practical notes on investigation, design and delivery. Each guide links the ideas back to GECO’s engineering services and project experience.</p>
+                <p class="heading-aside">Explore practical notes on investigation, design and delivery. Each guide links the ideas back to GECO Africa’s engineering services and project experience.</p>
             </div>
 
             <nav class="insights-filter" aria-label="Filter insights by topic">
@@ -73,8 +73,8 @@
                 <h2>Good projects start<br>with <em>a conversation.</em></h2>
             </div>
             <div class="insights-contact-action">
-                <p>Tell us what you are planning. GECO can help you find the right engineering support for your site or infrastructure project.</p>
-                <a class="button button-bright" href="{{ route('contact') }}">Talk with GECO <span aria-hidden="true">↗</span></a>
+                <p>Tell us what you are planning. GECO Africa can help you find the right engineering support for your site or infrastructure project.</p>
+                <a class="button button-bright" href="{{ route('contact') }}">Talk with GECO Africa <span aria-hidden="true">↗</span></a>
                 <a class="insights-contact-services" href="{{ route('services') }}">See our engineering services <span aria-hidden="true">→</span></a>
             </div>
         </div>

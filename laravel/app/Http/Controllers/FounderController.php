@@ -54,13 +54,13 @@ class FounderController extends Controller
             ],
 
             // Story
-            'storyEyebrow' => 'The engineer behind GECO',
+            'storyEyebrow' => 'The engineer behind GECO Africa',
             'storyHeading' => 'From the university laboratory',
             'storyAccentHeading' => 'to the country’s first private one.',
             'storyParagraphs' => [
                 'Jean Kizito earned his BSc (Eng) in Civil Engineering and Environmental Technology from the Kigali Institute of Science and Technology (KIST) in 2004. For six years he ran KIST’s Soil Mechanics and Geotechnical Engineering Laboratory and taught practical courses in engineering geology, soil mechanics and foundation engineering.',
                 'Working alongside leading national and international firms, he took part in the geotechnical studies of landmark Rwandan projects, among them Bugesera International Airport, Kigali City Tower, the RAMA Building, the Eastern Province administrative building and the Kigali and Gisenyi marine bases.',
-                'GECO Africa Ltd was first formed in 2007 and operated in his name. In 2009 it was registered as GECO Africa Ltd in response to the Government of Rwanda’s call to Rwandans to build consulting firms capable of meeting the country’s infrastructure challenges and competing with international companies. GECO became the first Rwandan consulting firm to open a private equipped soil mechanics and geotechnical engineering laboratory, and it remains 100% Rwandan owned.',
+                'GECO Africa Ltd was first formed in 2007 and operated in his name. In 2009 it was registered as GECO Africa Ltd in response to the Government of Rwanda’s call to Rwandans to build consulting firms capable of meeting the country’s infrastructure challenges and competing with international companies. GECO Africa became the first Rwandan consulting firm to open a private equipped soil mechanics and geotechnical engineering laboratory, and it remains 100% Rwandan owned.',
                 'Today he leads GECO Africa as Managing Director while serving as geotechnical, materials and pavement engineer on major road, bridge, water and building projects across the country: one of the rare practical geotechnical engineers in Rwanda.',
             ],
             'storyQuote' => 'Designing and building for ever.',
@@ -133,7 +133,7 @@ class FounderController extends Controller
             'equipmentOwned' => [
                 [
                     'title' => 'Soil mechanics & geotechnical laboratory',
-                    'text' => 'GECO’s own laboratory for soil, aggregate, cement, sand and water testing.',
+                    'text' => 'GECO Africa’s own laboratory for soil, aggregate, cement, sand and water testing.',
                     'specs' => ['Ovens & electronic balances', 'Sieves & hydrometer apparatus', 'Proctor & CBR moulds', 'Direct shear apparatus', 'Consolidation & triaxial apparatus', 'Permeability & in-situ density apparatus'],
                     'image' => 'images/founder/soil-laboratory.webp',
                     'imageAlt' => 'Soil sample being prepared for testing in the GECO Africa laboratory',

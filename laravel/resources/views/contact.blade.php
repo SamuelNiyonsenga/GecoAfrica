@@ -129,8 +129,8 @@
                         <div class="contact-map-heading"><div><span>Find our office</span><strong>Kigali, Rwanda</strong></div><span aria-hidden="true">↗</span></div>
                         <div class="contact-map-slot" data-contact-map-slot><p>{{ $siteAddress }}, {{ $siteCity }}, {{ $siteCountry }}</p><button type="button" data-contact-load-map>Load interactive map</button></div>
                         <div class="contact-map-actions">
-                            <a href="https://www.google.com/maps/search/?api=1&amp;query=GECO+Africa+LTD+Kigali" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
-                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=GECO+Africa+LTD+Kigali" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=GECO Africa+Africa+LTD+Kigali" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=GECO Africa+Africa+LTD+Kigali" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
                         </div>
                     </section>
                 </aside>

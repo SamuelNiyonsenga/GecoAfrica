@@ -165,7 +165,7 @@
                         <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> {{ $landmarkEyebrow ?? '' }}</p>
                         <h2>{{ $landmarkHeading ?? '' }} <em>{{ $landmarkAccentHeading ?? '' }}</em></h2>
                     </div>
-                    <a class="fd-text-link fd-text-link-light" href="{{ route('projects') }}">All GECO projects <span aria-hidden="true">→</span></a>
+                    <a class="fd-text-link fd-text-link-light" href="{{ route('projects') }}">All GECO Africa projects <span aria-hidden="true">→</span></a>
                 </div>
                 <ul class="fd-landmark-grid">
                     @foreach ($list($landmarkProjects) as $project)

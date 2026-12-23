@@ -12,7 +12,7 @@
                 <div class="projects-hero-copy">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Our work · Rwanda and the region</p>
                     <h1>Experience built into <em>every layer.</em></h1>
-                    <p class="projects-hero-intro">From what lies beneath the ground to the roads, buildings and public facilities people rely on, GECO’s project references span a wide range of engineering challenges.</p>
+                    <p class="projects-hero-intro">From what lies beneath the ground to the roads, buildings and public facilities people rely on, GECO Africa’s project references span a wide range of engineering challenges.</p>
                     <div class="hero-actions">
                         <a class="button button-dark" href="#featured-projects">Explore selected work <span aria-hidden="true">↓</span></a>
                         <a class="text-link" href="{{ asset('assets/our-references.pdf') }}" target="_blank" rel="noopener">Download project reference list (PDF) <span aria-hidden="true">↗</span></a>
@@ -134,7 +134,7 @@
             <div>
                 <p class="eyebrow"><span class="eyebrow-line"></span> Broader professional experience</p>
                 <h2>Projects shaping <em>Rwanda’s built environment.</em></h2>
-                <p class="selected-experience-intro">GECO’s company profile also lists the following major projects as part of founder Jean Kizito’s geotechnical study experience with international companies.</p>
+                <p class="selected-experience-intro">GECO Africa’s company profile also lists the following major projects as part of founder Jean Kizito’s geotechnical study experience with international companies.</p>
                 <a class="text-link" href="{{ route('founder') }}">Meet the engineer behind the work <span aria-hidden="true">→</span></a>
             </div>
             <ul class="major-project-list">

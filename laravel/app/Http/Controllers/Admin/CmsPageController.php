@@ -12,7 +12,7 @@ use Illuminate\View\View;
 
 class CmsPageController
 {
-    private const HOME_SECTIONS = ['hero' => 'Hero carousel', 'facts' => 'At a glance', 'services' => 'Services', 'projects' => 'Featured projects', 'about' => 'About GECO', 'principles' => 'Our principles', 'laboratory' => 'Laboratory', 'experience' => 'Experience', 'contact' => 'Contact callout'];
+    private const HOME_SECTIONS = ['hero' => 'Hero carousel', 'facts' => 'At a glance', 'services' => 'Services', 'projects' => 'Featured projects', 'about' => 'About GECO Africa', 'principles' => 'Our principles', 'laboratory' => 'Laboratory', 'experience' => 'Experience', 'contact' => 'Contact callout'];
 
     private const PAGES = [
         'home' => 'Homepage', 'about' => 'About', 'contact' => 'Contact',

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class CreateCmsAdmin extends Command
 {
     protected $signature = 'cms:user:create';
-    protected $description = 'Create the first GECO CMS administrator';
+    protected $description = 'Create the first GECO Africa CMS administrator';
 
     public function handle(): int
     {

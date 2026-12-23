@@ -58,7 +58,7 @@
     <section class="activities-contact-strip">
         <div class="site-container activities-contact-inner">
             <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Have a project in mind?</p><h2>Let’s find the right<br><em>engineering start.</em></h2></div>
-            <div><p>Talk with GECO about your site, study or infrastructure assignment. Our team can help identify the right investigation, design or supervision scope.</p><a class="button button-bright" href="{{ route('contact') }}">Start a project enquiry <span aria-hidden="true">↗</span></a></div>
+            <div><p>Talk with GECO Africa about your site, study or infrastructure assignment. Our team can help identify the right investigation, design or supervision scope.</p><a class="button button-bright" href="{{ route('contact') }}">Start a project enquiry <span aria-hidden="true">↗</span></a></div>
         </div>
     </section>
 </main>

@@ -9,7 +9,7 @@
     <section class="about-hero">
         <div class="site-container">
             <nav class="breadcrumbs" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">About GECO</span>
+                <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">About GECO Africa</span>
             </nav>
 
             <div class="about-hero-grid">
@@ -44,7 +44,7 @@
             <div class="about-story-heading">
                 <p class="eyebrow"><span class="eyebrow-line"></span> Our story</p>
                 <h2>Built on local knowledge. <em>Growing with purpose.</em></h2>
-                <p>GECO began as an independent engineering practice and grew into a Rwandan-owned civil engineering consultancy serving projects across the country.</p>
+                <p>GECO Africa began as an independent engineering practice and grew into a Rwandan-owned civil engineering consultancy serving projects across the country.</p>
                 <div class="about-location-card">
                     <span class="location-pin" aria-hidden="true">⌖</span>
                     <span><small>Our office</small><strong>{{ $siteAddress }}<br>{{ $siteCity }}, {{ $siteCountry }}</strong><em>{{ $sitePoBox ? 'P.O. Box '.$sitePoBox : '' }}</em></span>
@@ -56,7 +56,7 @@
                 <p>GECO Africa Ltd became the first Rwandan consulting firm to open a private equipped soil mechanics and Geotechnical Engineering Laboratory. Today it is a 100% Rwandan-owned civil engineering consultancy and construction company, led by its founder and Managing Director, Eng. Jean Kizito Munyarugerero.</p>
 
                 <div class="about-timeline" aria-label="Company milestones">
-                    <div class="about-timeline-item"><span>2007</span><p>GECO’s engineering practice is founded by geotechnical engineer Jean Kizito Munyarugerero.</p></div>
+                    <div class="about-timeline-item"><span>2007</span><p>GECO Africa’s engineering practice is founded by geotechnical engineer Jean Kizito Munyarugerero.</p></div>
                     <div class="about-timeline-item"><span>2009</span><p>The company is registered as GECO Africa Ltd and begins its next chapter as an independent Rwandan firm.</p></div>
                 </div>
             </div>
@@ -150,8 +150,8 @@
         <div class="site-container about-resources-inner">
             <div>
                 <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Company resource</p>
-                <h2>Review GECO’s <em>equipment list.</em></h2>
-                <p>GECO’s equipment list is available to view as a PDF.</p>
+                <h2>Review GECO Africa’s <em>equipment list.</em></h2>
+                <p>GECO Africa’s equipment list is available to view as a PDF.</p>
             </div>
             <a class="button button-bright" href="{{ asset('assets/geco-equipment-list.pdf') }}" target="_blank" rel="noopener">View equipment list <span aria-hidden="true">↗</span></a>
         </div>

@@ -11,7 +11,7 @@ final class ServicesCatalog
                 'number' => '01',
                 'slug' => 'geotechnical-engineering',
                 'title' => 'Geotechnical engineering',
-                'summary' => 'Understand the ground before you build. GECO carries out site investigations, core drilling and laboratory materials testing.',
+                'summary' => 'Understand the ground before you build. GECO Africa carries out site investigations, core drilling and laboratory materials testing.',
                 'intro' => 'Core drilling and material testing through the Soil Mechanics and Geotechnical Engineering Laboratory.',
                 'image' => 'images/home/fieldwork-drilling.webp',
                 'imageAlt' => 'GECO Africa field team conducting a geotechnical investigation in Rwanda',

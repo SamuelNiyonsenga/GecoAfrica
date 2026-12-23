@@ -44,11 +44,11 @@
                 {{-- Rich text from the CMS, cleaned by App\Support\HtmlSanitizer when it was saved. --}}
                 <div class="rich-text">{!! $body !!}</div>
 
-                <div class="insight-article-note"><span aria-hidden="true">GECO</span><p>This guide shares general engineering context. Project requirements and design decisions should be assessed by the responsible professionals for each site and brief.</p></div>
+                <div class="insight-article-note"><span aria-hidden="true">GECO Africa</span><p>This guide shares general engineering context. Project requirements and design decisions should be assessed by the responsible professionals for each site and brief.</p></div>
 
                 <div class="insight-article-end">
                     <span class="insight-aside-label">Continue exploring</span>
-                    <a href="{{ route('projects') }}">Browse GECO project references <span aria-hidden="true">↗</span></a>
+                    <a href="{{ route('projects') }}">Browse GECO Africa project references <span aria-hidden="true">↗</span></a>
                     <a href="{{ route('contact') }}">Discuss a project with our team <span aria-hidden="true">↗</span></a>
                     @if ($nextArticle)
                         <a class="insight-next-article" href="{{ route('blog.show', $nextArticle['slug']) }}"><small>Next guide</small>{{ $nextArticle['title'] }} <span aria-hidden="true">→</span></a>

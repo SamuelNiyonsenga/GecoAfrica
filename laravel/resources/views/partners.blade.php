@@ -15,12 +15,12 @@
                     <p class="partners-hero-intro">Explore organizations connected with GECO Africa’s work, with information and links to their official websites.</p>
                     <div class="hero-actions">
                         <a class="button button-dark" href="#partner-directory">Explore the directory <span aria-hidden="true">↓</span></a>
-                        <a class="text-link" href="{{ route('about') }}">About GECO <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="{{ route('about') }}">About GECO Africa <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
 
                 <aside class="partners-hero-note" aria-label="Partner directory summary">
-                    <span class="partners-note-mark" aria-hidden="true">GECO<br><b>AFRICA</b></span>
+                    <span class="partners-note-mark" aria-hidden="true">GECO Africa<br><b>AFRICA</b></span>
                     <span class="partners-note-rule" aria-hidden="true"></span>
                     <div>
                         <p class="partners-note-label">A record of collaboration</p>

@@ -80,7 +80,7 @@
             @endif
         </aside>
     @endif
-    <!-- TODO(client): provide a crisp SVG GECO logo in full-colour and white versions to replace the current 203×167 PNG, whose embedded tagline is not legible at small sizes. -->
+    <!-- TODO(client): provide a crisp SVG GECO Africa logo in full-colour and white versions to replace the current 203×167 PNG, whose embedded tagline is not legible at small sizes. -->
 
     <div class="utility-bar">
         <div class="site-container utility-inner">
@@ -96,7 +96,7 @@
     <header class="site-header">
         <div class="site-container header-inner">
             <a class="brand" href="{{ route('home') }}" aria-label="GECO Africa home">
-                <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Laboratory logo' : 'GECO Africa logo' }}">
+                <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Africa Laboratory logo' : 'GECO Africa logo' }}">
             </a>
 
             <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
@@ -109,7 +109,7 @@
                     <a href="{{ route('about') }}" @class(['nav-current' => request()->routeIs('about', 'founder', 'partners')]) @if(request()->routeIs('about', 'founder', 'partners')) aria-current="page" @endif>About</a>
                     <button class="nav-group-toggle" type="button" aria-label="Show About pages" aria-expanded="false" aria-controls="about-menu"><span aria-hidden="true">▾</span></button>
                     <div class="nav-submenu" id="about-menu" hidden>
-                        <a href="{{ route('about') }}">About GECO</a><a href="{{ route('founder') }}" @if(request()->routeIs('founder')) aria-current="page" @endif>Our founder</a><a href="{{ route('partners') }}" @if(request()->routeIs('partners')) aria-current="page" @endif>Partners</a><a href="{{ route('home') }}#experience">Experience</a>
+                        <a href="{{ route('about') }}">About GECO Africa</a><a href="{{ route('founder') }}" @if(request()->routeIs('founder')) aria-current="page" @endif>Our founder</a><a href="{{ route('partners') }}" @if(request()->routeIs('partners')) aria-current="page" @endif>Partners</a><a href="{{ route('home') }}#experience">Experience</a>
                     </div>
                 </div>
                 <a href="{{ route('services') }}" @class(['nav-current' => request()->routeIs('services')]) @if(request()->routeIs('services')) aria-current="page" @endif>Services</a>
@@ -135,12 +135,12 @@
         <div class="site-container footer-main">
             <div class="footer-brand-block">
                 <a class="brand brand-light" href="{{ route('home') }}" aria-label="GECO Africa home">
-                    <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Laboratory logo' : 'GECO Africa logo' }}">
+                    <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Africa Laboratory logo' : 'GECO Africa logo' }}">
                 </a>
                 <p>Grounded in local knowledge.<br>Built for lasting impact.</p>
                 @php($socialNames = ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X'])
                 @php($socialLinks = collect(is_array($siteSettings['social_links'] ?? null) ? $siteSettings['social_links'] : [])->filter(fn ($url) => is_string($url) && filter_var($url, FILTER_VALIDATE_URL) && in_array(parse_url($url, PHP_URL_SCHEME), ['http', 'https'], true)))
-                {{-- Links appear once they are filled in under Admin → Site settings. TODO(client): provide GECO's social media addresses. --}}
+                {{-- Links appear once they are filled in under Admin → Site settings. TODO(client): provide GECO Africa's social media addresses. --}}
                 @if ($socialLinks->isNotEmpty())
                     <nav class="footer-social" aria-label="GECO Africa on social media">
                         @foreach ($socialNames as $socialKey => $socialLabel)
@@ -153,7 +153,7 @@
             </div>
             <div class="footer-column">
                 <span class="footer-label">Explore</span>
-                <a href="{{ route('about') }}">About GECO</a>
+                <a href="{{ route('about') }}">About GECO Africa</a>
                 <a href="{{ route('services') }}">Our services</a>
                 <a href="{{ route('projects') }}">Project references</a>
                 <a href="{{ route('gallery') }}">Photo gallery</a>

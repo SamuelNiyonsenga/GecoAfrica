@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-/** Sent to the GECO team when someone submits the contact form. Reply goes straight to the sender. */
+/** Sent to the GECO Africa team when someone submits the contact form. Reply goes straight to the sender. */
 class ContactEnquiryReceived extends Mailable
 {
     use Queueable, SerializesModels;

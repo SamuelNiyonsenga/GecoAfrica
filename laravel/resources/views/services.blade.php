@@ -12,7 +12,7 @@
                 <div class="services-hero-copy">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Engineering · Rwanda</p>
                     <h1>Engineering services,<br><em>built around the work.</em></h1>
-                    <p>From understanding the ground to designing roads and buildings, GECO brings technical services together to help projects move forward with clarity.</p>
+                    <p>From understanding the ground to designing roads and buildings, GECO Africa brings technical services together to help projects move forward with clarity.</p>
                     <div class="hero-actions">
                         <a class="button button-dark" href="#service-list">Explore our services <span aria-hidden="true">↓</span></a>
                         <a class="text-link" href="mailto:{{ $sitePublicEmail }}?subject=Project%20enquiry">Talk to our team <span aria-hidden="true">→</span></a>
@@ -76,7 +76,7 @@
             <div>
                 <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A connected approach</p>
                 <h2>Better decisions,<br><em>at every stage.</em></h2>
-                <p>GECO’s service areas bring together investigation, design and oversight, so clients can find the right technical support for their project.</p>
+                <p>GECO Africa’s service areas bring together investigation, design and oversight, so clients can find the right technical support for their project.</p>
             </div>
             <div class="service-approach-steps">
                 <a href="#geotechnical-engineering"><span>01</span><strong>Understand the site</strong><small>Investigations, survey and feasibility studies</small><i aria-hidden="true">↗</i></a>

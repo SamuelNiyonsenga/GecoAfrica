@@ -20,7 +20,7 @@ class CmsPageFields
     private const GROUP_PREFIXES = [
         'hero' => 'Hero carousel',
         'facts' => 'At a glance',
-        'about' => 'About GECO',
+        'about' => 'About GECO Africa',
         'principles' => 'Our principles',
         'companyPrinciples' => 'Our principles',
         'lab' => 'Laboratory',
@@ -79,7 +79,7 @@ class CmsPageFields
         'expertiseAreas' => ['Expertise cards', 'Each card has a title, text and small tags.'],
         'careerItems' => ['Career timeline', 'Each entry has a period, role, project and organisation. Newest first.'],
         'landmarkProjects' => ['Landmark projects', 'Each project has a name, category and short detail.'],
-        'equipmentOwned' => ['GECO equipment', 'Equipment GECO owns. Image is optional: leave it empty to show a text panel.'],
+        'equipmentOwned' => ['GECO Africa equipment', 'Equipment GECO Africa owns. Image is optional: leave it empty to show a text panel.'],
         'equipmentRigTitle' => ['Drill rig name', 'Name of the partner drill rig.'],
         'equipmentRigProvider' => ['Drill rig provider line', 'States which partner operates the rig.'],
         'equipmentRigText' => ['Drill rig description', 'Short description of the rig.'],

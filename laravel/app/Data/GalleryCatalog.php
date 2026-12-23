@@ -52,7 +52,7 @@ final class GalleryCatalog
             ['bg_31.jpg', 'Quarry site review', 'quarry', 'Quarry inspection in progress at a rocky hillside site.', 'Crusher', 'Quarry'],
             ['bg_32.jpg', 'Laboratory strength testing equipment', 'laboratory', 'Geotechnical laboratory testing equipment arranged for material tests.', 'Laboratory', 'Laboratory'],
             ['bg_33.jpg', 'Sieve analysis equipment', 'laboratory', 'Laboratory sieve equipment and soil sample preparation.', 'Laboratory', 'Laboratory'],
-            ['bg_34.jpg', 'GECO laboratory workspace', 'laboratory', 'Laboratory workspace with soil mechanics testing equipment.', 'Laboratory', 'Laboratory'],
+            ['bg_34.jpg', 'GECO Africa laboratory workspace', 'laboratory', 'Laboratory workspace with soil mechanics testing equipment.', 'Laboratory', 'Laboratory'],
             ['bg_35.jpg', 'Soil testing laboratory', 'laboratory', 'Interior view of GECO Africa’s soil testing laboratory.', 'Laboratory', 'Laboratory'],
             ['bg_36.jpg', 'Rusizi asphalt road supervision', 'roads', 'Road construction and supervision views from Rusizi District.', 'SUPERVISION OF CONSTRUCTION WORKS OF ASPHALT ROADS IN RUSIZI DISTRICT', 'RUSIZI DISTRICT'],
             ['bg_37.jpg', 'Nyanza asphalt road supervision', 'roads', 'Road construction and completed surface views from Nyanza District.', 'SUPERVISION OF CONSTRUCTION OF ASPHALT ROADS IN NYANZA DISTRICT', 'NYANZA DISTRICT'],

@@ -6,7 +6,7 @@
                     <h2>Engineering work with<br><em>lasting public value.</em></h2>
                 </div>
                 <div class="home-projects-heading-aside">
-                    <p class="heading-aside">Explore a small selection from GECO’s published project references, spanning roads, buildings and geotechnical investigations across Rwanda.</p>
+                    <p class="heading-aside">Explore a small selection from GECO Africa’s published project references, spanning roads, buildings and geotechnical investigations across Rwanda.</p>
                     <a class="text-link" href="{{ route('projects') }}">Browse all project references <span aria-hidden="true">→</span></a>
                 </div>
             </div>
@@ -29,6 +29,6 @@
             </div>
             <div class="home-row-controls" role="group" aria-label="Scroll through selected projects"><button type="button" data-home-row-prev="projects" aria-label="Previous projects">←</button><button type="button" data-home-row-next="projects" aria-label="Next projects">→</button></div>
 
-            <div class="home-project-footnote"><span>{{ $projectReferenceCount }}</span><p>GECO’s references span geotechnical investigations, roads and transport, and building and civil works.</p><a href="{{ route('projects') }}#project-references">Browse project references <span aria-hidden="true">↗</span></a><a href="{{ route('activities') }}">Browse dated activities <span aria-hidden="true">↗</span></a></div>
+            <div class="home-project-footnote"><span>{{ $projectReferenceCount }}</span><p>GECO Africa’s references span geotechnical investigations, roads and transport, and building and civil works.</p><a href="{{ route('projects') }}#project-references">Browse project references <span aria-hidden="true">↗</span></a><a href="{{ route('activities') }}">Browse dated activities <span aria-hidden="true">↗</span></a></div>
         </div>
     </section>

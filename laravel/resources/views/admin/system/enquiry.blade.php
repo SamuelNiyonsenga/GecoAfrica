@@ -67,7 +67,7 @@
 
         <section class="panel">
             <h2>Email delivery</h2>
-            @foreach (['notification' => 'Notification to GECO', 'acknowledgement' => 'Automatic reply to sender'] as $which => $label)
+            @foreach (['notification' => 'Notification to GECO Africa', 'acknowledgement' => 'Automatic reply to sender'] as $which => $label)
                 @php($sentAt = $enquiry->{$which.'_sent_at'})
                 @php($error = $enquiry->{$which.'_error'})
                 <div class="mail-row">

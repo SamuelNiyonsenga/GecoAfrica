@@ -16,7 +16,7 @@
                             <a class="button button-brand" href="{{ $slide['primaryUrl'] }}">{{ $slide['primaryLabel'] }} <span aria-hidden="true">↗</span></a>
                             <a class="home-showcase-secondary" href="{{ $slide['secondaryUrl'] }}">{{ $slide['secondaryLabel'] }} <span aria-hidden="true">→</span></a>
                         </div>
-                        <div class="home-showcase-caption"><span class="home-showcase-caption-mark" aria-hidden="true">GECO</span><span><strong>{{ $slide['caption'] }}</strong><small>{{ $slide['detail'] }}</small></span></div>
+                        <div class="home-showcase-caption"><span class="home-showcase-caption-mark" aria-hidden="true">GECO Africa</span><span><strong>{{ $slide['caption'] }}</strong><small>{{ $slide['detail'] }}</small></span></div>
                     </div>
                 </article>
             @endforeach
