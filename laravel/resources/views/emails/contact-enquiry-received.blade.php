@@ -1,4 +1,9 @@
-@component('emails.layout', ['title' => 'New website enquiry'])
+@component('emails.layout', [
+    'title' => 'New website enquiry',
+    'logo' => str_contains(strtolower($enquiry->service), 'geotechnical') || str_contains(strtolower($enquiry->service), 'laboratory')
+        ? \App\Support\Seo::absoluteUrl('images/geco-logo.png')
+        : \App\Support\Seo::absoluteUrl('images/geco-icon.jpg'),
+])
 <h1 style="margin:0 0 16px;font-size:22px;color:#05284d;">New website enquiry</h1>
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:15px;margin-bottom:18px;">
     <tr><td style="padding:4px 12px 4px 0;color:#566c81;width:120px;">From</td><td style="padding:4px 0;"><strong>{{ $enquiry->name }}</strong></td></tr>

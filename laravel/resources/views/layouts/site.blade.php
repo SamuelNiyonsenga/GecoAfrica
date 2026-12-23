@@ -6,6 +6,16 @@
     @php
         $seoSettings = \App\Support\Seo::settings();
         $shareImage = \App\Support\Seo::absoluteUrl($ogImage ?? null) ?? \App\Support\Seo::defaultImage();
+        $isLaboratoryContext = $isLaboratoryContext ?? (
+            request()->routeIs('services.show')
+            && request()->route('slug') === 'geotechnical-engineering'
+        );
+        $companyLogo = asset('images/geco-icon.jpg');
+        $laboratoryLogo = asset('images/geco-logo.png');
+        $brandLogo = $isLaboratoryContext ? $laboratoryLogo : $companyLogo;
+        if ($isLaboratoryContext) {
+            $shareImage = $laboratoryLogo;
+        }
     @endphp
     <meta name="theme-color" content="#00376d">
     @if (\App\Support\Seo::siteHidden())<meta name="robots" content="noindex, nofollow">
@@ -19,7 +29,7 @@
     <link rel="canonical" href="{{ \App\Support\Canonical::current() }}">
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/source-serif-4-latin-wght-normal.woff2') }}" crossorigin>
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ $companyLogo }}" type="image/jpeg">
     <link rel="icon" href="{{ asset('favicon-32.png') }}" type="image/png" sizes="32x32">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}" sizes="180x180">
@@ -86,7 +96,7 @@
     <header class="site-header">
         <div class="site-container header-inner">
             <a class="brand" href="{{ route('home') }}" aria-label="GECO Africa home">
-                <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Lab logo — GECO Africa Ltd">
+                <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Laboratory logo' : 'GECO Africa logo' }}">
             </a>
 
             <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
@@ -125,7 +135,7 @@
         <div class="site-container footer-main">
             <div class="footer-brand-block">
                 <a class="brand brand-light" href="{{ route('home') }}" aria-label="GECO Africa home">
-                    <img class="brand-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="84" alt="GECO Lab logo — GECO Africa Ltd">
+                    <img class="brand-logo" src="{{ $brandLogo }}" width="84" height="84" alt="{{ $isLaboratoryContext ? 'GECO Laboratory logo' : 'GECO Africa logo' }}">
                 </a>
                 <p>Grounded in local knowledge.<br>Built for lasting impact.</p>
                 @php($socialNames = ['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X'])

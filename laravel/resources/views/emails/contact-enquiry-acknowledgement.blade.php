@@ -1,4 +1,9 @@
-@component('emails.layout', ['title' => 'We received your enquiry'])
+@component('emails.layout', [
+    'title' => 'We received your enquiry',
+    'logo' => str_contains(strtolower($enquiry->service), 'geotechnical') || str_contains(strtolower($enquiry->service), 'laboratory')
+        ? \App\Support\Seo::absoluteUrl('images/geco-logo.png')
+        : \App\Support\Seo::absoluteUrl('images/geco-icon.jpg'),
+])
 <p style="margin:0 0 14px;">Dear {{ $enquiry->name }},</p>
 <p style="margin:0 0 14px;">{!! nl2br(e($introText)) !!}</p>
 <p style="margin:0 0 8px;color:#566c81;font-size:13px;">A copy of your message:</p>

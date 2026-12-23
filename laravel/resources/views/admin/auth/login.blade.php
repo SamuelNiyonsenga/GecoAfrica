@@ -3,7 +3,7 @@
 @section('content')
 <main class="login-wrap">
     <section class="login-card" aria-labelledby="login-title">
-        <img class="login-logo" src="{{ asset('images/geco-logo.png') }}" alt="GECO Africa">
+        <img class="login-logo" src="{{ asset('images/geco-icon.jpg') }}" alt="GECO Africa">
         <p class="eyebrow">GECO Africa · Content management</p>
         <h1 id="login-title">Sign in</h1>
         <p class="muted">Use the account created for you by a CMS administrator.</p>

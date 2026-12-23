@@ -86,6 +86,21 @@ class Seo
             $image = '';
         }
 
+        $contextText = strtolower(implode(' ', [
+            (string) ($item['slug'] ?? ''),
+            (string) ($item['title'] ?? ''),
+            (string) ($item['name'] ?? ''),
+            (string) ($item['summary'] ?? ''),
+            (string) ($item['intro'] ?? ''),
+            (string) ($item['serviceAnchor'] ?? ''),
+        ]));
+        $isLaboratoryContext = str_contains($contextText, 'laborator')
+            || str_contains($contextText, 'geotechnical')
+            || str_contains($contextText, 'soil mechanics');
+        if ($isLaboratoryContext) {
+            $image = 'images/geco-logo.png';
+        }
+
         return [
             'pageTitle' => $title,
             'pageDescription' => $description,

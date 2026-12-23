@@ -3,7 +3,7 @@
 @section('content')
 <main class="login-wrap">
     <section class="login-card" aria-labelledby="reset-title">
-        <img class="login-logo" src="{{ asset('images/geco-logo.png') }}" alt="GECO Africa">
+        <img class="login-logo" src="{{ asset('images/geco-icon.jpg') }}" alt="GECO Africa">
         <p class="eyebrow">GECO Africa · Content management</p>
         <h1 id="reset-title">Choose a new password</h1>
         <p class="muted">Use at least 12 characters. A short sentence you can remember works well.</p>

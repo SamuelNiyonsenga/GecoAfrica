@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>@yield('title', 'CMS') · GECO Africa</title><link rel="icon" href="{{ asset('images/geco-mark.svg') }}" type="image/svg+xml"><link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>@yield('title', 'CMS') · GECO Africa</title><link rel="icon" href="{{ asset('images/geco-icon.jpg') }}" type="image/jpeg"><link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}"></head>
 <body class="admin-body"><div class="admin-shell">
-<header class="admin-mobile-top"><a href="{{ route('admin.dashboard') }}" aria-label="GECO Africa CMS home"><img src="{{ asset('images/geco-logo.png') }}" alt="GECO Africa"></a><button type="button" class="button button-outline" data-admin-menu-open aria-controls="admin-sidebar" aria-expanded="false">Menu</button></header>
+<header class="admin-mobile-top"><a href="{{ route('admin.dashboard') }}" aria-label="GECO Africa CMS home"><img src="{{ asset('images/geco-icon.jpg') }}" alt="GECO Africa"></a><button type="button" class="button button-outline" data-admin-menu-open aria-controls="admin-sidebar" aria-expanded="false">Menu</button></header>
 <div class="admin-sidebar-backdrop" data-admin-menu-backdrop hidden></div>
-<aside class="admin-sidebar" id="admin-sidebar" aria-label="CMS sidebar"><a class="admin-brand" href="{{ route('admin.dashboard') }}"><img src="{{ asset('images/geco-logo.png') }}" alt="GECO Africa"><span class="admin-brand-copy"><strong>GECO Africa</strong><small>Content management</small></span></a>
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="CMS sidebar"><a class="admin-brand" href="{{ route('admin.dashboard') }}"><img src="{{ asset('images/geco-icon.jpg') }}" alt="GECO Africa"><span class="admin-brand-copy"><strong>GECO Africa</strong><small>Content management</small></span></a>
 @php
     $websiteNavActive = request()->routeIs('admin.pages.*', 'admin.media.*');
     $contentNavActive = request()->routeIs('admin.content.*');

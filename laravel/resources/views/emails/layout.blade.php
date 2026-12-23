@@ -1,5 +1,6 @@
 {{-- Shared HTML email frame. Inline styles only: email apps ignore stylesheets. --}}
 @php($brand = \App\Support\Seo::settings()['business_name'] ?? 'GECO Africa')
+@php($logo = $logo ?? \App\Support\Seo::absoluteUrl('images/geco-icon.jpg'))
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ $title ?? $brand }}</title></head>
@@ -8,7 +9,7 @@
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #d9e3ee;border-radius:10px;">
 <tr><td style="padding:22px 28px;border-bottom:3px solid #dd1c26;">
-    <img src="{{ \App\Support\Seo::absoluteUrl('images/geco-logo.png') }}" width="150" alt="{{ $brand }}" style="display:block;border:0;max-width:150px;height:auto;">
+    <img src="{{ $logo }}" width="150" alt="{{ $brand }}" style="display:block;border:0;max-width:150px;height:auto;">
 </td></tr>
 <tr><td style="padding:28px;font-size:15px;line-height:1.6;">
 {!! $slot !!}

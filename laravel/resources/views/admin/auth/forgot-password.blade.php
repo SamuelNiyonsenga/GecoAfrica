@@ -3,7 +3,7 @@
 @section('content')
 <main class="login-wrap">
     <section class="login-card" aria-labelledby="forgot-title">
-        <img class="login-logo" src="{{ asset('images/geco-logo.png') }}" alt="GECO Africa">
+        <img class="login-logo" src="{{ asset('images/geco-icon.jpg') }}" alt="GECO Africa">
         <p class="eyebrow">GECO Africa · Content management</p>
         <h1 id="forgot-title">Forgot your password?</h1>
         <p class="muted">Enter the email address you sign in with. We will email you a link to choose a new password.</p>

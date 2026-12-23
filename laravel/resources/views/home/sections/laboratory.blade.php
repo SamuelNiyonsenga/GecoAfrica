@@ -4,6 +4,7 @@
             <div><small>{{ $labVisualLabel }}</small><strong>{!! nl2br(e($labVisualHeading)) !!}</strong></div>
         </div>
         <div class="home-laboratory-copy">
+            <img class="home-laboratory-logo" src="{{ asset('images/geco-logo.png') }}" width="84" height="76" alt="GECO Africa Laboratory logo">
             <p class="eyebrow"><span class="eyebrow-line"></span> {{ $labEyebrow }}</p>
             <h2>{{ $labHeading }}<br><em>{{ $labAccentHeading }}</em></h2>
             <p>{{ $labText }}</p>
