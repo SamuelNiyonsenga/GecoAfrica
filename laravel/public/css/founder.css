@@ -322,8 +322,8 @@
 .about-team-card[data-reveal] { transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.2,1), box-shadow .3s ease, border-color .3s ease; transition-delay: var(--team-delay), var(--team-delay), 0ms, 0ms; }
 .has-scroll-reveal .about-team-card.is-revealed:hover, .about-team-card:focus-within { transform: translateY(-7px); border-color: #b7c8b3; box-shadow: 0 22px 48px rgba(18, 43, 35, .13); }
 .about-team-portrait { display: grid; min-height: 250px; aspect-ratio: 4 / 3; overflow: hidden; place-items: center; color: #fff; background: #f0f2ed; }
-.about-team-portrait.has-photo { display: block; min-height: 0; aspect-ratio: auto; background: #fff; }
-.about-team-portrait img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; transition: filter .4s ease; }
+.about-team-portrait.has-photo { display: grid; min-height: 0; aspect-ratio: 1; place-items: center; background: #fff; }
+.about-team-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: filter .4s ease; }
 .about-team-card:hover .about-team-portrait img, .about-team-card:focus-within .about-team-portrait img { filter: saturate(1.05); }
 .about-team-portrait > span:not(.about-team-photo-index):not(.about-team-role) { font-family: var(--serif); font-size: 64px; letter-spacing: -.04em; }
 .about-team-card-meta { display: flex; width: 100%; min-height: 27px; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
