@@ -53,6 +53,10 @@
 .media-picker-control [data-media-selected]{min-width:0;overflow-wrap:anywhere;color:var(--cms-muted);font-size:14px}
 .media-thumb{width:72px;height:54px;object-fit:cover;border:1px solid var(--cms-line);border-radius:6px;background:var(--cms-wash)}
 .media-thumb[hidden],[data-media-remove][hidden]{display:none}
+.structured-image-control{display:grid;justify-items:start;gap:8px}
+.structured-image-preview{max-width:100%;max-height:150px;object-fit:contain;object-position:left center;border:1px solid var(--cms-line);border-radius:6px;background:var(--cms-wash)}
+.structured-image-name{color:var(--cms-muted);font-size:13px;overflow-wrap:anywhere}
+.structured-image-actions{display:flex;flex-wrap:wrap;gap:8px}
 
 /* ---- Page editor ---- */
 .page-editor-form{display:grid;gap:20px;padding:0;background:none;border:0;box-shadow:none}

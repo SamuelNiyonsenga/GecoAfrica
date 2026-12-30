@@ -57,16 +57,22 @@
                         @php($meta = CmsPageFields::meta($key))
                         @php($oldValue = old('fields.'.$key))
                         <div class="field {{ is_array($value) || $longText($key, $value) ? 'field-wide' : '' }}">
-                            <label for="page-field-{{ $key }}">{{ $meta['label'] }}</label>
-                            @if (is_array($value))
-                                <div class="structured-editor" data-structured-editor data-label="{{ $meta['label'] }}">
-                                    <input type="hidden" id="page-field-{{ $key }}" name="fields[{{ $key }}]" value="{{ is_string($oldValue) ? $oldValue : json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}" data-structured-value>
-                                    <div data-structured-root></div>
-                                </div>
-                            @elseif ($longText($key, $value))
-                                <textarea id="page-field-{{ $key }}" name="fields[{{ $key }}]" rows="3" aria-describedby="page-hint-{{ $key }}">{{ $oldValue ?? $value }}</textarea>
+                            @if (is_string($value) && preg_match('/(?:image|portrait|photo)$/i', $key))
+                                <label id="page-field-label-{{ $key }}">{{ $meta['label'] }}</label>
+                                <input type="hidden" id="page-field-{{ $key }}" name="fields[{{ $key }}]" value="{{ $oldValue ?? $value }}" data-page-image-value>
+                                <div data-page-image-picker aria-labelledby="page-field-label-{{ $key }}"></div>
                             @else
-                                <input id="page-field-{{ $key }}" name="fields[{{ $key }}]" value="{{ $oldValue ?? $value }}" maxlength="20000" aria-describedby="page-hint-{{ $key }}">
+                                <label for="page-field-{{ $key }}">{{ $meta['label'] }}</label>
+                                @if (is_array($value))
+                                    <div class="structured-editor" data-structured-editor data-label="{{ $meta['label'] }}">
+                                        <input type="hidden" id="page-field-{{ $key }}" name="fields[{{ $key }}]" value="{{ is_string($oldValue) ? $oldValue : json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}" data-structured-value>
+                                        <div data-structured-root></div>
+                                    </div>
+                                @elseif ($longText($key, $value))
+                                    <textarea id="page-field-{{ $key }}" name="fields[{{ $key }}]" rows="3" aria-describedby="page-hint-{{ $key }}">{{ $oldValue ?? $value }}</textarea>
+                                @else
+                                    <input id="page-field-{{ $key }}" name="fields[{{ $key }}]" value="{{ $oldValue ?? $value }}" maxlength="20000" aria-describedby="page-hint-{{ $key }}">
+                                @endif
                             @endif
                             <small id="page-hint-{{ $key }}">{{ $meta['hint'] }}</small>
                             @error('fields.'.$key)<span class="field-error">{{ $message }}</span>@enderror
@@ -88,6 +94,22 @@
             <button class="button button-primary" type="submit" formaction="{{ route('admin.pages.publish', $page->page_key) }}">Publish</button>
         </div>
     </div>
+
+    <dialog class="media-picker-dialog" data-media-dialog aria-labelledby="page-media-picker-title">
+        <div class="media-picker-head">
+            <h2 id="page-media-picker-title">Choose an image</h2>
+            <button type="button" class="button button-quiet" data-media-close aria-label="Close image picker">Close</button>
+        </div>
+        <div class="media-picker-filters">
+            <label class="sr-only" for="page-media-search">Search images</label>
+            <input id="page-media-search" type="search" placeholder="Search file names" data-picker-search>
+            <label class="sr-only" for="page-media-type">Filter file type</label>
+            <select id="page-media-type" data-picker-type><option value="images">Images</option></select>
+        </div>
+        <div class="media-picker-grid" data-picker-grid aria-live="polite"></div>
+        <button type="button" class="button button-outline" data-picker-more hidden>Load more</button>
+        <label class="media-dropzone">Upload an image<input type="file" data-picker-upload accept="image/jpeg,image/png,image/webp,image/gif"></label>
+    </dialog>
 </form>
 
 @if ($versions->isNotEmpty())

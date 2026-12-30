@@ -25,8 +25,59 @@
         return '';
     };
 
+    const imagePickerControl = (value, onChange) => {
+        const control = document.createElement('div');
+        control.className = 'structured-image-control';
+        const preview = document.createElement('img');
+        preview.className = 'structured-image-preview';
+        preview.alt = '';
+        const setPreview = (path) => {
+            if (!path) {
+                preview.removeAttribute('src');
+                preview.hidden = true;
+                return;
+            }
+            preview.src = /^https?:\/\//i.test(path) ? path : `/${path.replace(/^\/+/, '')}`;
+            preview.hidden = false;
+        };
+        setPreview(value);
+        const selected = document.createElement('span');
+        selected.className = 'structured-image-name';
+        selected.textContent = value ? value.split('/').pop() : 'No image selected';
+        const actions = document.createElement('div');
+        actions.className = 'structured-image-actions';
+        const choose = document.createElement('button');
+        choose.type = 'button';
+        choose.className = 'button button-small button-outline';
+        choose.textContent = 'Choose or upload image';
+        choose.addEventListener('click', () => {
+            window.cmsOpenMediaPicker((item) => {
+                onChange(item.value);
+                selected.textContent = item.name;
+                setPreview(item.url);
+                remove.hidden = false;
+                return false;
+            }, { type: 'images' });
+        });
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'button button-small button-quiet';
+        remove.textContent = 'Remove';
+        remove.hidden = !value;
+        remove.addEventListener('click', () => {
+            onChange('');
+            selected.textContent = 'No image selected';
+            setPreview('');
+            remove.hidden = true;
+        });
+        actions.append(choose, remove);
+        control.append(preview, selected, actions);
+        return control;
+    };
+
     const scalarControl = (value, label, onChange) => {
-        const field = document.createElement('label');
+        const isImageField = typeof value === 'string' && /(?:image|portrait|photo)$/i.test(label);
+        const field = document.createElement(isImageField ? 'div' : 'label');
         field.className = 'structured-field';
         const caption = document.createElement('span');
         caption.textContent = humanize(label);
@@ -38,6 +89,11 @@
             control.checked = value;
             control.addEventListener('change', () => onChange(control.checked));
             field.append(control);
+            return field;
+        }
+
+        if (isImageField) {
+            field.append(imagePickerControl(value, onChange));
             return field;
         }
 
@@ -154,6 +210,15 @@
         update(value);
     });
 
+    document.querySelectorAll('[data-page-image-picker]').forEach((root) => {
+        const input = root.parentElement.querySelector('[data-page-image-value]');
+        if (!input) return;
+        root.append(imagePickerControl(input.value, (next) => {
+            input.value = next;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }));
+    });
+
     document.querySelectorAll('[data-cms-page-form]').forEach((form) => {
         let unsaved = false; let submitting = false;
         form.addEventListener('input', () => { unsaved = true; });
@@ -247,8 +312,8 @@
     document.querySelectorAll('[data-media-remove]').forEach((button)=>button.addEventListener('click',()=>{const input=document.getElementById(button.dataset.mediaRemove);input.value='';input.dispatchEvent(new Event('change',{bubbles:true}));button.parentElement.querySelector('[data-media-selected]').textContent='No file selected';}));
     dialog?.querySelector('[data-picker-upload]')?.addEventListener('change', async (event)=>{
         const files=event.target.files;if(!files?.length)return;const data=new FormData();data.append('_token',csrf);Array.from(files).forEach((file)=>data.append('files[]',file));
-        const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Uploading…';dialog.append(status);
-        try{const response=await fetch('/admin/media',{method:'POST',headers:{Accept:'application/json','X-CSRF-TOKEN':csrf},body:data});if(!response.ok)throw new Error('Upload failed');const result=await response.json();if(result.items?.length){renderItems(result.items);status.textContent='Upload complete. Choose the new file above.';}else status.textContent='Upload complete.';}
+        let status=dialog.querySelector('[data-picker-upload-status]');if(!status){status=document.createElement('p');status.setAttribute('role','status');status.dataset.pickerUploadStatus='';dialog.append(status);}status.textContent='Uploading…';
+        try{const response=await fetch('/admin/media',{method:'POST',headers:{Accept:'application/json','X-CSRF-TOKEN':csrf},body:data});if(!response.ok)throw new Error('Upload failed');const result=await response.json();if(result.items?.length===1&&activeField?.onPick){const keepOpen=activeField.onPick(result.items[0]);if(!keepOpen)dialog.close();status.textContent='Image uploaded and selected.';}else if(result.items?.length){renderItems(result.items);status.textContent='Upload complete. Choose the new file above.';}else status.textContent='Upload complete.';}
         catch{status.textContent='Upload failed. Check the file type and try again.';}finally{event.target.value='';}
     });
     // Keep each media field's thumbnail and Remove button in step with its value.

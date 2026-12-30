@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\CmsPage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CmsPageEditorTest extends TestCase
@@ -34,6 +36,7 @@ class CmsPageEditorTest extends TestCase
             }
             $payload[$key] = is_array($value) ? json_encode($value) : $value;
         }
+
         return array_replace($payload, $overrides);
     }
 
@@ -57,9 +60,26 @@ class CmsPageEditorTest extends TestCase
         $this->actingAs($this->admin())->get('/admin/pages/home')
             ->assertOk()
             ->assertSee('Browser tab and Google title')
+            ->assertSee('data-page-image-picker', false)
+            ->assertSee('data-media-dialog', false)
+            ->assertSee('data-picker-upload', false)
             ->assertSee('Search &amp; sharing', false)
             ->assertDontSee('name="fields[canonicalUrl]"', false)
             ->assertDontSee('name="fields[preloadImage]"', false)
             ->assertDontSee('Og Image');
+    }
+
+    public function test_uploaded_page_image_is_added_to_the_media_library(): void
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs($this->admin())->postJson('/admin/media', [
+            'files' => [UploadedFile::fake()->createWithContent('homepage.gif', base64_decode('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='))],
+        ]);
+
+        $response->assertOk()->assertJsonPath('items.0.name', 'homepage.gif');
+        $value = $response->json('items.0.value');
+        $this->assertStringStartsWith('storage/cms/', $value);
+        Storage::disk('public')->assertExists(substr($value, strlen('storage/')));
     }
 }
