@@ -317,7 +317,7 @@
 .about-team-group-title::before { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(111, 139, 77, .12); content: ""; }
 .about-team-group-heading > span { color: #758477; font-size: var(--fs-caption); font-weight: 650; }
 .about-team-group-heading::after { height: 1px; flex: 1; background: linear-gradient(90deg, #d7dfd4, transparent); content: ""; }
-.about-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.about-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; gap: 24px; align-items: stretch; }
 .about-team-card { --team-delay: 0ms; position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid rgba(200, 212, 199, .75); border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 28px rgba(18, 43, 35, .045); }
 .about-team-card[data-reveal] { transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.2,1), box-shadow .3s ease, border-color .3s ease; transition-delay: var(--team-delay), var(--team-delay), 0ms, 0ms; }
 .has-scroll-reveal .about-team-card.is-revealed:hover, .about-team-card:focus-within { transform: translateY(-7px); border-color: #b7c8b3; box-shadow: 0 22px 48px rgba(18, 43, 35, .13); }
@@ -353,11 +353,11 @@
 .about-team-links a:hover span { color: var(--lime); }
 @keyframes about-team-detail-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1000px) {
-    .about-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-team-grid { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
     .about-team-heading { align-items: flex-start; }
 }
 @media (max-width: 620px) {
-    .about-team-grid { grid-template-columns: 1fr; gap: 15px; }
+    .about-team-grid { grid-template-columns: minmax(0, 360px); justify-content: center; gap: 15px; }
     .about-team-intro { margin-top: 18px; }
     .about-team-group { margin-top: 42px; }
     .about-team-portrait:not(.has-photo) { min-height: 230px; aspect-ratio: 1.25; }
