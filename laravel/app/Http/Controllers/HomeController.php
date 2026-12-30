@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Data\ServicesCatalog;
 use App\Data\ProjectsCatalog;
+use App\Data\ServicesCatalog;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -93,8 +93,8 @@ class HomeController extends Controller
                 ],
             ],
             'companyPrinciples' => [
-                ['number' => '01', 'label' => 'Our vision', 'title' => 'A premier engineering voice', 'text' => 'To become a premier Rwandan, African and international think tank on geotechnical engineering, infrastructure projects and service provision.'],
-                ['number' => '02', 'label' => 'Our objective', 'title' => 'Quality that serves society', 'text' => 'To improve society through the quality of our work, and spread our technical expertise and human values to the whole world.'],
+                ['number' => '01', 'label' => 'Our vision', 'title' => 'A trusted engineering partner', 'text' => 'To be a leading Rwandan engineering consultancy, delivering geotechnical, infrastructure and construction solutions in Rwanda and beyond.'],
+                ['number' => '02', 'label' => 'Our objective', 'title' => 'Reliable engineering delivery', 'text' => 'To deliver technically sound, practical and cost-conscious services that help clients plan, design and build safe, durable infrastructure.'],
                 ['number' => '03', 'label' => 'Our motto', 'title' => 'Designing and building for ever', 'text' => 'A lasting commitment to sound engineering, thoughtful construction and value that continues beyond project completion.'],
             ],
             'laboratoryCapabilities' => [
@@ -137,9 +137,9 @@ class HomeController extends Controller
             'aboutSignature' => 'Grounded in Rwanda.',
             'aboutSignatureAccent' => 'Ready for what’s next.',
             'principlesEyebrow' => 'What guides the work',
-            'principlesHeading' => 'Technical purpose.',
-            'principlesAccentHeading' => 'Human value.',
-            'principlesIntro' => 'GECO Africa’s vision, objective and motto guide the company’s work and the way it serves clients.',
+            'principlesHeading' => 'Engineering excellence.',
+            'principlesAccentHeading' => 'Lasting impact.',
+            'principlesIntro' => 'Our vision, objective and motto reflect our commitment to sound engineering, dependable delivery and lasting value for every project.',
             'labEyebrow' => 'Soil mechanics & geotechnical laboratory',
             'labHeading' => 'From the field',
             'labAccentHeading' => 'to the lab.',
