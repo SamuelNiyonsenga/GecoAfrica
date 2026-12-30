@@ -38,8 +38,11 @@ class AboutTeamTest extends TestCase
             ->assertSee('Technical Manager')
             ->assertSee('Civil Engineer')
             ->assertSee('A card biography managed in the CMS.')
+            ->assertSee('class="about-team-portrait has-photo"', false)
             ->assertSee('15 years of experience')
             ->assertSee('Highway design')
+            ->assertSee('More about Aline Card Test')
+            ->assertSee('data-reveal', false)
             ->assertSee('href="https://example.com/aline"', false)
             ->assertSee('href="'.asset('assets/cv/aline-mukaneza.pdf').'"', false)
             ->assertSee('Supporting Card Test');
